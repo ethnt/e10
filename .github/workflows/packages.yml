@@ -49,6 +49,7 @@ jobs:
           os: ubuntu-24.04-arm
         package:
         - decluttarr
+        - dupearr
         - faster-whisper-medium
         - fileflows
         - glitchtip-cli

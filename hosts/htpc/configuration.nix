@@ -17,6 +17,7 @@
       profiles.media-management.audiobookshelf
       profiles.media-management.bazarr.default
       profiles.media-management.decluttarr.default
+      profiles.media-management.dupearr.default
       profiles.media-management.jellyfin
       profiles.media-management.koito
       profiles.media-management.multi-scrobbler.default

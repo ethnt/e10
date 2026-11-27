@@ -2,6 +2,7 @@
   perSystem = { pkgs, ... }: {
     packages = rec {
       decluttarr = pkgs.callPackage ./decluttarr { };
+      dupearr = pkgs.callPackage ./dupearr { };
       faster-whisper-medium = pkgs.callPackage ./faster-whisper-medium { };
       fileflows = pkgs.callPackage ./fileflows { };
       glitchtip-cli = pkgs.callPackage ./glitchtip-cli { };
