@@ -48,6 +48,7 @@
             prowlarr
             radarr
             sonarr
+            cleanuparr
             ;
 
           inherit (nixpkgs-stable) vector;
@@ -56,6 +57,7 @@
 
           inherit (self'.packages)
             decluttarr
+            dupearr
             faster-whisper-medium
             fileflows
             glitchtip-cli
