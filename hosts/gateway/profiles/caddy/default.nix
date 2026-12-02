@@ -117,7 +117,7 @@ in
 
       "bazarr.e10.camp" = {
         host = hosts.htpc;
-        port = hosts.htpc.config.services.bazarr.listenPort;
+        inherit (hosts.htpc.config.services.bazarr.settings.general) port;
       };
 
       "profilarr.e10.camp" = {
@@ -274,7 +274,7 @@ in
         inherit (hosts.matrix.config.services.bichon) port;
       };
 
-      "jellyfin.e10.video" = {
+      "jellyfin.silo.e10.video" = {
         host = hosts.htpc;
         port = 8096;
         extraConfig = ''
@@ -345,6 +345,11 @@ in
             max_size 50GiB
           }
         '';
+      };
+
+      "silo.e10.video" = {
+        host = hosts.htpc;
+        inherit (hosts.htpc.config.services.silo) port;
       };
 
       "e10.video" = {

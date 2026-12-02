@@ -18,6 +18,7 @@
         cudaCapabilities = [ "8.9" ];
         cudnnSupport = true;
       };
+      silo-server = pkgs.callPackage ./silo-server { };
       tracearr = pkgs.callPackage ./tracearr { };
       tracearr-basemap = pkgs.callPackage ./tracearr-basemap { };
       tunarr = pkgs.callPackage ./tunarr { };

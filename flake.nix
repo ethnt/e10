@@ -8,6 +8,7 @@
       "https://nixos-raspberrypi.cachix.org"
       "http://cache.e10.camp/e10"
       "https://e10.cachix.org"
+      "https://cache.nixos-cuda.org"
     ];
 
     extra-trusted-public-keys = [
@@ -16,6 +17,7 @@
       "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
       "e10.cachix.org-1:/++Tmo/ghEqnLwsQJdXn04c262agRCK5PaPYz8NcVfo="
       "e10:h64l3MobkrdOGab0Xaambo3ROC/w05Yi70oJ8U8ZEfQ="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
 
     extra-deprecated-features = [ "or-as-identifier" ];
@@ -63,8 +65,8 @@
 
     flake-root.url = "github:srid/flake-root";
 
-    e10-secrets.url = "git+ssh://git@github.com/ethnt/e10-secrets";
-    # e10-secrets.url = "git+file:///Users/ethan/Workspace/e10-secrets";
+    # e10-secrets.url = "git+ssh://git@github.com/ethnt/e10-secrets";
+    e10-secrets.url = "git+file:///Users/ethan/Workspace/e10-secrets";
 
     plex-exporter.url = "github:ethnt/plex_exporter";
     plex-exporter.inputs.nixpkgs.follows = "nixpkgs";

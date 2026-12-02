@@ -9,14 +9,15 @@
 , makeWrapper
 , python3
 , ffmpeg
-, callPackage
+# , callPackage
+, meilisearch
 , nix-update-script
 }:
 let
   nodejs = nodejs_22;
   pnpm = pnpm_11;
   nodeGyp = node-gyp.override { nodejs = nodejs_22; };
-  meilisearch = callPackage ./meilisearch_1_30_0.nix { };
+  # meilisearch = callPackage ./meilisearch_1_30_0.nix { };
 in
 stdenv.mkDerivation rec {
   pname = "tunarr";

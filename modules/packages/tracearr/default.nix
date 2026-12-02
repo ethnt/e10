@@ -15,20 +15,20 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "tracearr";
-  version = "3.1.3";
+  version = "3.3.0";
 
   src = fetchFromGitHub {
     owner = "connorgallopo";
     repo = "Tracearr";
     tag = "v${version}";
-    hash = "sha256-EvnD2wqrI/32GRVQQsWAfaL6ptn/tVezafMxNWKpcUA=";
+    hash = "sha256-pnLB55LQ/3Q67Ep59Q0Fifo9bFnLJS1muPACp19j2SI=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-wxtx5Jdx2eSSo+OR6284/4cWbqrlO1kXXknhK06FVaw=";
+    hash = "sha256-/deUf9fBv/HYZFUDhO+fIECLuIDGcW9j6t60iYPT8rU=";
   };
 
   strictDeps = true;

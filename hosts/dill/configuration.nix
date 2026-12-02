@@ -10,8 +10,8 @@
     core
     ++ nuc
     ++ [
-      profiles.hypervisors.incus
       profiles.hardware.intel-graphics
+      profiles.hypervisors.incus
     ]
     ++ [
       ./hardware-configuration.nix

@@ -1,0 +1,49 @@
+diff --git a/src/components/playback/playbackmanager.js b/src/components/playback/playbackmanager.js
+index 2875b88..74979d5 100644
+--- a/src/components/playback/playbackmanager.js
++++ b/src/components/playback/playbackmanager.js
+@@ -438,6 +438,7 @@ async function getPlaybackInfo(player, apiClient, item, deviceProfile, mediaSour
+     const itemId = item.Id;
+ 
+     const query = {
++        SiloSeekReanchor: true,
+         UserId: apiClient.getCurrentUserId(),
+         StartTimeTicks: options.startPosition || 0
+     };
+@@ -1710,7 +1711,10 @@ export class PlaybackManager {
+         }
+ 
+         function changeStream(player, ticks, params) {
+-            if (canPlayerSeek(player) && params == null) {
++            if (canPlayerSeek(player) && params == null
++                && (!self.currentMediaSource(player)?.SiloSeekReanchor
++                    || (ticks >= (getPlayerData(player).streamInfo.playerStartPositionTicks || 0)
++                        && typeof player.canSeekTo === 'function' && player.canSeekTo(ticks / 10000)))) {
+                 player.currentTime(parseInt(ticks / 10000, 10));
+                 return;
+             }
+diff --git a/src/plugins/htmlVideoPlayer/plugin.js b/src/plugins/htmlVideoPlayer/plugin.js
+index 4a5951b..370b648 100644
+--- a/src/plugins/htmlVideoPlayer/plugin.js
++++ b/src/plugins/htmlVideoPlayer/plugin.js
+@@ -2118,6 +2118,20 @@ export class HtmlVideoPlayer {
+         }
+     }
+ 
++    canSeekTo(milliseconds) {
++        if (!Number.isFinite(milliseconds) || milliseconds < 0) {
++            return false;
++        }
++        const ranges = this.#mediaElement?.seekable;
++        const seconds = milliseconds / 1000;
++        for (let i = 0; ranges && i < ranges.length; i++) {
++            if (seconds >= ranges.start(i) && seconds <= ranges.end(i)) {
++                return true;
++            }
++        }
++        return false;
++    }
++
+     seekable() {
+         const mediaElement = this.#mediaElement;
+         if (mediaElement) {
