@@ -264,16 +264,17 @@
         ]
       },
       "locked": {
-        "dirtyRev": "1ec13a6c6b81ad62e3b92f6f7037b55b4853b34b-dirty",
-        "dirtyShortRev": "1ec13a6-dirty",
         "lastModified": 1789331947,
-        "narHash": "sha256-bLRfCt05jq/Oo8zFjcXYFLBL7q4Geirj0qmB93IOjcA=",
+        "narHash": "sha256-MeZm0C9pj7Ks5Z2qWrJTL6LCZolaEpCBAW4u3aiBe8g=",
+        "ref": "refs/heads/main",
+        "rev": "1ec13a6c6b81ad62e3b92f6f7037b55b4853b34b",
+        "revCount": 4,
         "type": "git",
-        "url": "file:///Users/ethan/Workspace/e10-secrets"
+        "url": "ssh://git@github.com/ethnt/e10-secrets"
       },
       "original": {
         "type": "git",
-        "url": "file:///Users/ethan/Workspace/e10-secrets"
+        "url": "ssh://git@github.com/ethnt/e10-secrets"
       }
     },
     "flake-compat": {
