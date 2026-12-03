@@ -587,7 +587,8 @@ in
           SILO_LOG_FORMAT = cfg.settings.log.format;
 
           # Metrics
-          SILO_METRICS_LISTEN = if cfg.metrics.enable then "${cfg.metrics.listenAddress}:${toString cfg.metrics.port}" else null;
+          SILO_METRICS_LISTEN =
+            if cfg.metrics.enable then "${cfg.metrics.listenAddress}:${toString cfg.metrics.port}" else null;
 
           # PostgreSQL
           DATABASE_URL = cfg.database.url;
