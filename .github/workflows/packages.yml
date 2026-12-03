@@ -58,7 +58,6 @@ jobs:
         - mazanoke
         - profilarr
         - profilarr-parser
-        - stable-ts-whisperless
         - subgen
         - tf
         - tfl

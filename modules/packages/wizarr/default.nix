@@ -105,7 +105,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "wizarr";
-  version = "2026.10.1";
+  version = "2026.12.0";
 
   inherit src;
 

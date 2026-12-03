@@ -14,18 +14,19 @@
 , jellyfin-ffmpeg
 , jellyfin-web
 , fetchNpmDeps
+, nix-update-script
 }:
 
 buildGo127Module rec {
   pname = "silo-server";
   name = pname;
-  version = "0-unstable-2026-12-02";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "Silo-Server";
     repo = pname;
-    rev = "0de8db672620993a281700dc6f4f37cb2a848a5b";
-    hash = "sha256-nbjR0L2dPJq8WwQO5PoO9Um1gc5X/h8Uqcy5qBkwRMk=";
+    rev = "83a3738ed8ea2eccf2707a3b5a780f6f09053851";
+    hash = "sha256-Rd5NkGjh+9G/DhxlALU0vwReH4/rGZEYjbxNRjPxxt8=";
   };
 
   web = stdenvNoCC.mkDerivation (webAttrs: {
@@ -38,7 +39,7 @@ buildGo127Module rec {
       pnpm = pnpm_10;
       fetcherVersion = 4;
       sourceRoot = "${src.name}/web";
-      hash = "sha256-7RzdnE+KkjvobYiB4FEahBA1I1jgy359mvrRBsd8tYY=";
+      hash = "sha256-pA4QE1MFr6l4IpE/rUe/ZHMvF5jfjPEB/vzDG0sjruI=";
     };
 
     nativeBuildInputs = [
@@ -110,6 +111,14 @@ buildGo127Module rec {
         ]
       }
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      "--subpackage"
+      "web"
+    ];
+  };
 
   passthru.jellyfin-web =
     let

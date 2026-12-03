@@ -68,7 +68,6 @@
             profilarr-parser
             prometheus-plex-exporter
             silo-server
-            stable-ts-whisperless
             subgen
             tracearr
             tracearr-basemap

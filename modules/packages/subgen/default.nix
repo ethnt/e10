@@ -4,7 +4,6 @@
 , ffmpeg
 , makeWrapper
 , python3Packages
-, stable-ts-whisperless
 , stdenv
 , cudaSupport ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
 , cudaCapabilities ? [ "All" ]
@@ -34,11 +33,9 @@ let
     else
       python3Packages.ctranslate2;
   fasterWhisper = python3Packages.faster-whisper.override { ctranslate2 = ctranslate2Python; };
-  stableTsWhisperless = stable-ts-whisperless.override { faster-whisper = fasterWhisper; };
 
   pythonDependencies = [
     fasterWhisper
-    stableTsWhisperless
   ]
   ++ (with python3Packages; [
     av
@@ -55,14 +52,14 @@ let
 in
 python3Packages.buildPythonApplication {
   pname = "subgen";
-  version = "2026.08.1";
+  version = "2026.11.5";
   format = "other";
 
   src = fetchFromGitHub {
     owner = "McCloudS";
     repo = "subgen";
-    rev = "5f98ed611dcb46844e8d671bd5c17e1d092261f5";
-    hash = "sha256-DOsP1AE7kSELHIbLunF7legjtSIrtnG9nq1zkXgY4gc=";
+    rev = "7f93fb7fcc1869a106dc7ae580ba3d541462138b";
+    hash = "sha256-43QIEHq29Xy0THpeTRJfr50wLCfQ7Soyttvji1unE6o=";
   };
 
   dontBuild = true;
@@ -103,7 +100,6 @@ python3Packages.buildPythonApplication {
     import multipart
     import numpy
     import requests
-    import stable_whisper
     import torch
     import uvicorn
     import watchdog
