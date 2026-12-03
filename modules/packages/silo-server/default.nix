@@ -19,13 +19,13 @@
 buildGo127Module rec {
   pname = "silo-server";
   name = pname;
-  version = "0-unstable-2026-11-29";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "Silo-Server";
     repo = pname;
-    rev = "91d5df48661a67658b39c6727c4fc6899bd116df";
-    hash = "sha256-v6642+DhJs+dTGn+33jcSmjmWJS+s9JSatAncts1Ta0=";
+    rev = "0de8db672620993a281700dc6f4f37cb2a848a5b";
+    hash = "sha256-nbjR0L2dPJq8WwQO5PoO9Um1gc5X/h8Uqcy5qBkwRMk=";
   };
 
   web = stdenvNoCC.mkDerivation (webAttrs: {
@@ -38,7 +38,7 @@ buildGo127Module rec {
       pnpm = pnpm_10;
       fetcherVersion = 4;
       sourceRoot = "${src.name}/web";
-      hash = "sha256-S3vfRUzGP0D2qrw1Z1C/9rwUgfw+JHOf2aKWDS3jhbw=";
+      hash = "sha256-7RzdnE+KkjvobYiB4FEahBA1I1jgy359mvrRBsd8tYY=";
     };
 
     nativeBuildInputs = [
@@ -66,7 +66,7 @@ buildGo127Module rec {
     '';
   });
 
-  vendorHash = "sha256-sQuzrbXPPRCdFoyxOrRkH59eodd5VKNjoN4qgioSLSg=";
+  vendorHash = "sha256-S8crY8fSEWmSneGUVP9QudG931DSjL3MZLKwkQULDYY=";
 
   subPackages = [ "cmd/silo" ];
 
@@ -134,7 +134,7 @@ buildGo127Module rec {
       src = fetchFromGitHub {
         owner = "jellyfin";
         repo = "jellyfin-web";
-        tag = metadata.tag;
+        inherit (metadata) tag;
         hash = "sha256-WR62ZkhLVn0+cbY0FEDvKcmCGb78tIiK2wIc5Y6rUn8=";
       };
 

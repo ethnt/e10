@@ -76,6 +76,12 @@
       plugins = { };
     };
 
+    metrics = {
+      enable = true;
+      listenAddress = "0.0.0.0";
+      port = 9091;
+    };
+
     settings = {
       serverName = "E10";
       publicUrl = "https://silo.e10.video";

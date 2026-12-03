@@ -206,9 +206,19 @@ in
     };
 
     metrics = {
+      enable = mkOption {
+        type = types.bool;
+        default = false;
+      };
+
       listenAddress = mkOption {
         type = types.nullOr types.str;
         default = null;
+      };
+
+      port = mkOption {
+        type = types.nullOr types.port;
+        default = 9091;
       };
     };
 
@@ -552,7 +562,7 @@ in
               || (cfg.transcoding.hardwareAcceleration == "auto" && config.hardware.nvidia.enabled == true)
             )
           ) config.hardware.nvidia.package.bin)
-          ++ (optional (cfg.settings.backup.enable == true) pkgs.pgsync);
+          ++ [ config.services.postgresql.package ];
         environment = {
           # Required settings
           MODE = cfg.mode;
@@ -577,7 +587,7 @@ in
           SILO_LOG_FORMAT = cfg.settings.log.format;
 
           # Metrics
-          SILO_METRICS_LISTEN = cfg.metrics.listenAddress;
+          SILO_METRICS_LISTEN = if cfg.metrics.enable then "${cfg.metrics.listenAddress}:${toString cfg.metrics.port}" else null;
 
           # PostgreSQL
           DATABASE_URL = cfg.database.url;
@@ -656,6 +666,7 @@ in
 
     networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall (
       [ cfg.port ]
+      ++ optional (cfg.metrics.enable == true) cfg.metrics.port
       ++ optional (cfg.jellyfin.enable != false) cfg.jellyfin.port
       ++ optional (cfg.audiobookshelf.enable != false) cfg.audiobookshelf.port
     );

@@ -4,14 +4,14 @@
 , fetchPnpmDeps
 , pnpmConfigHook
 , makeWrapper
-, nodejs-slim_22
+, nodejs-slim_26
 , fetchFromGitHub
 , turbo
 , nix-update-script
 }:
 let
-  pnpm = pnpm_12.override { nodejs-slim = nodejs-slim_22; };
-  nodejs = nodejs-slim_22;
+  pnpm = pnpm_12.override { nodejs-slim = nodejs-slim_26; };
+  nodejs = nodejs-slim_26;
 in
 stdenv.mkDerivation rec {
   pname = "tracearr";
