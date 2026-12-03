@@ -62,13 +62,10 @@ in
             (pkgs.writeText "ps5-allowlist.txt" ''
               beacons4.gvt2.com
               checkout.ea.com
-              googleads.g.doubleclick.net
-              insights-collector.newrelic.com
               pin-river.data.ea.com
               rtm.tnt-ea.com
               sdk.split.io
               smetrics.aem.playstation.com
-              static.doubleclick.net
             '')
           ];
         };

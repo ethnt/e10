@@ -58,7 +58,7 @@ python3Packages.buildPythonApplication rec {
     description = "Watches radarr, sonarr, lidarr, readarr and whisparr download queues and removes downloads if they become stalled or no longer needed.";
     homepage = "https://github.com/ManiMatter/decluttarr";
     license = licenses.gpl3Only;
-    platforms = platforms.linux;
+    platforms = platforms.linux ++ platforms.darwin;
     mainProgram = "declutarr";
   };
 }

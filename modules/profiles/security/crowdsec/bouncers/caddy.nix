@@ -3,7 +3,7 @@
     package =
       (pkgs.caddy.withPlugins {
         plugins = [ "github.com/hslatman/caddy-crowdsec-bouncer/http@v0.14.1" ];
-        hash = "sha256-znOWMHeCfmWHNurAto/IwZzMb/Em/z0/2Ql3NYkkaws=";
+        hash = "sha256-/ebT7jyvhtTk/sBRwwSD7TYugUWqNH2U2r2W5FIzNrk=";
       }).overrideAttrs
         {
           doInstallCheck = false;

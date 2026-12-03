@@ -10,8 +10,8 @@
     core
     ++ nuc
     ++ [
-      profiles.hypervisors.incus
       profiles.hardware.intel-graphics
+      profiles.hypervisors.incus
     ]
     ++ [
       ./hardware-configuration.nix
@@ -36,7 +36,7 @@
     instances = [
       {
         name = "fabricator";
-        image = hosts.fabricator.config.system.build.qemuImage;
+        image = hosts.fabricator.config.system.build.repartImage;
         metadata = hosts.fabricator.config.system.build.metadata;
         vm = true;
         profiles = [ "default" ];

@@ -41,6 +41,12 @@ let
       inherit version;
       hash = "sha256-LTZ/snyNqZ0DGgxWa35WJjcTlyLi1OjsZ8f5Qa3bIv0=";
     };
+    # poetry-core renders `^2.0.2 || ^3.0.0` as invalid Requires-Dist metadata
+    # that newer `packaging` rejects
+    postPatch = ''
+      substituteInPlace pyproject.toml \
+        --replace-fail 'Flask = "^2.0.2 || ^3.0.0"' 'Flask = ">=2.0.2,<4.0.0"'
+    '';
     build-system = [ python313Packages.poetry-core ];
     dependencies = [ python313Packages.flask ];
     pythonImportsCheck = [ "flask_htmx" ];

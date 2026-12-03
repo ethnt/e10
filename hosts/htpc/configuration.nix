@@ -14,11 +14,11 @@
       profiles.filesystems.blockbuster
       profiles.filesystems.files.personal
       profiles.hardware.nvidia
+      profiles.services.meilisearch.default
       profiles.media-management.audiobookshelf
       profiles.media-management.bazarr.default
       profiles.media-management.decluttarr.default
       profiles.media-management.dupearr.default
-      profiles.media-management.jellyfin
       profiles.media-management.koito
       profiles.media-management.multi-scrobbler.default
       profiles.media-management.plex
@@ -27,6 +27,7 @@
       profiles.media-management.radarr.default
       profiles.media-management.sabnzbd.default
       profiles.media-management.seerr
+      profiles.media-management.silo.default
       profiles.media-management.sonarr.default
       profiles.media-management.tautulli
       profiles.media-management.tracearr.default

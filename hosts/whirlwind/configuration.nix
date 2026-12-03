@@ -4,12 +4,13 @@
     core
     ++ proxmox-vm
     ++ [
-      profiles.filesystems.files.personal
       profiles.filesystems.blockbuster
-      profiles.media-management.fileflows.server
-      profiles.media-management.subgen
+      profiles.filesystems.files.personal
       profiles.hardware.nvidia
       profiles.home-automation.frigate.default
+      profiles.media-management.fileflows.server
+      profiles.media-management.subgen
+      profiles.services.ollama
       profiles.sharing.nfs-client
       profiles.telemetry.prometheus-dcgm-exporter
       profiles.virtualisation.podman

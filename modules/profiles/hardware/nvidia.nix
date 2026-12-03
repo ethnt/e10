@@ -5,7 +5,7 @@
     pciutils
     cudatoolkit
     config.hardware.nvidia.package
-    nvtopPackages.full
+    nvtop
     nvitop
   ];
 

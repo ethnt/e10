@@ -188,6 +188,26 @@ in
               url = "https://setup.e10.video";
               group = "HTPC";
             })
+            (mkEndpoint {
+              name = "Multi Scrobbler";
+              url = "https://multi-scrobbler.e10.camp";
+              group = "HTPC";
+            })
+            (mkEndpoint {
+              name = "Koito";
+              url = "https://koito.e10.camp";
+              group = "HTPC";
+            })
+            (mkEndpoint {
+              name = "Audiobookshelf";
+              url = "https://audiobookshelf.e10.camp";
+              group = "HTPC";
+            })
+            (mkEndpoint {
+              name = "Dupearr";
+              url = "http://htpc:3873";
+              group = "HTPC";
+            })
           ];
           whirlwind = [
             (mkEndpoint {

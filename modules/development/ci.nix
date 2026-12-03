@@ -148,7 +148,7 @@ in
               {
                 name = "Build \${{ matrix.host }} host QEMU image and metadata";
                 run = ''
-                  nix build .#nixosConfigurations.''${{ matrix.host }}.config.system.build.qemuImage .#nixosConfigurations.''${{ matrix.host }}.config.system.build.metadata --accept-flake-config --show-trace
+                  nix build .#nixosConfigurations.''${{ matrix.host }}.config.system.build.repartImage .#nixosConfigurations.''${{ matrix.host }}.config.system.build.metadata --accept-flake-config --show-trace
                 '';
               }
             ];

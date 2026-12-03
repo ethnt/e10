@@ -10,7 +10,7 @@ build-all:
     colmena build {{ colmena_flags }}
 
 qemu-image host:
-    nom build .#nixosConfigurations.{{ host }}.config.system.build.qemuImage --print-out-paths
+    nom build .#nixosConfigurations.{{ host }}.config.system.build.repartImage --print-out-paths
     nom build .#nixosConfigurations.{{ host }}.config.system.build.metadata --print-out-paths
 
 sd-image host:

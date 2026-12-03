@@ -67,6 +67,7 @@
             profilarr
             profilarr-parser
             prometheus-plex-exporter
+            silo-server
             stable-ts-whisperless
             subgen
             tracearr
@@ -113,6 +114,16 @@
               });
             })
           ];
+
+          # https://github.com/yt-dlp/yt-dlp/pull/16682
+          yt-dlp = pkgs.yt-dlp.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [
+              (pkgs.fetchpatch {
+                url = "https://github.com/yt-dlp/yt-dlp/compare/c8695f52a91f0d2aabbba7b7200c1099bfa9a3e5...0eb35b37b52103539c52cf3ba38cdb6d6d7cdbd8.patch";
+                hash = "sha256-iB4C8aE1qgpopAbtUeakR1RBVTRrrQhQekWOoJOc5x0=";
+              })
+            ];
+          });
         };
     };
 }

@@ -15,6 +15,7 @@
 
       jobs = {
         remove_bad_files = true;
+        remove_failed_downloads = true;
         remove_failed_imports = {
           message_patterns = [
             "No files found are eligible for import*"
@@ -24,14 +25,17 @@
             "One or more episodes expected in this release were not imported or missing from the release"
             "Unable to determine if file is a sample"
             "Episode file on disk contains more episodes than this file contains"
-            "Found matching movie via grab history, but release was matched to movie by ID"
+            "Found matching movie via grab history, but release was matched to movie by ID*"
             "*was unexpected considering the*"
             "*was not found in the grabbed release*"
+            "*import is not possible*"
+            "Single episode file contains all episodes in seasons*"
           ];
         };
         remove_metadata_missing = true;
         remove_missing_files = true;
         remove_orphans = true;
+        remove_stalled = true;
         remove_unmonitored = true;
       };
 
@@ -63,6 +67,7 @@
     owner = config.services.decluttarr.user;
     inherit (config.services.decluttarr) group;
     mode = "0700";
+    restartUnits = [ "decluttarr.service" ];
   };
 
   services.decluttarr = {
