@@ -1,31 +1,33 @@
-{ lib
-, ctranslate2
-, fetchFromGitHub
-, ffmpeg
-, makeWrapper
-, python3Packages
-, stdenv
-, cudaSupport ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
-, cudaCapabilities ? [ "All" ]
-, cudnnSupport ? true
-,
+{
+  lib,
+  ctranslate2,
+  fetchFromGitHub,
+  ffmpeg,
+  makeWrapper,
+  python3Packages,
+  stdenv,
+  cudaSupport ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
+  cudaCapabilities ? [ "All" ],
+  cudnnSupport ? true,
 }:
 
 let
-  ctranslate2Cuda = (ctranslate2.override {
-    withCUDA = true;
-    withCuDNN = cudnnSupport;
-  }).overrideAttrs (prev: {
-    cmakeFlags = prev.cmakeFlags ++ [
-      (lib.cmakeFeature "CUDA_ARCH_LIST" (lib.concatStringsSep ";" cudaCapabilities))
-    ];
+  ctranslate2Cuda =
+    (ctranslate2.override {
+      withCUDA = true;
+      withCuDNN = cudnnSupport;
+    }).overrideAttrs
+      (prev: {
+        cmakeFlags = prev.cmakeFlags ++ [
+          (lib.cmakeFeature "CUDA_ARCH_LIST" (lib.concatStringsSep ";" cudaCapabilities))
+        ];
 
-    preBuild = ''
-      if [ "$NIX_BUILD_CORES" -gt 8 ]; then
-        export NIX_BUILD_CORES=8
-      fi
-    '';
-  });
+        preBuild = ''
+          if [ "$NIX_BUILD_CORES" -gt 8 ]; then
+            export NIX_BUILD_CORES=8
+          fi
+        '';
+      });
 
   ctranslate2Python =
     if cudaSupport then

@@ -1,10 +1,10 @@
-{ lib
-, rustPlatform
-, fetchFromGitLab
-, pkg-config
-, zstd
-, nix-update-script
-,
+{
+  lib,
+  rustPlatform,
+  fetchFromGitLab,
+  pkg-config,
+  zstd,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage rec {

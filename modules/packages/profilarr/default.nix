@@ -1,15 +1,15 @@
-{ lib
-, stdenv
-, fetchFromGitHub
-, deno
-, cacert
-, makeWrapper
-, autoPatchelfHook
-, sqlite
-, gitMinimal
-, gnutar
-, gzip
-,
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  deno,
+  cacert,
+  makeWrapper,
+  autoPatchelfHook,
+  sqlite,
+  gitMinimal,
+  gnutar,
+  gzip,
 }:
 
 let
@@ -70,7 +70,8 @@ let
       {
         x86_64-linux = "sha256-FfXIV7X1a5KFpHp5efeuuZBJSC6bpUse6//45CNIECk=";
         aarch64-linux = "sha256-DwEkBqZy+oDv/UywWpypHxV2CAScJ5eNf6yEZLEjGbA=";
-      }.${stdenv.hostPlatform.system}
+      }
+      .${stdenv.hostPlatform.system}
         or (throw "profilarr: unsupported system ${stdenv.hostPlatform.system}");
   };
 in

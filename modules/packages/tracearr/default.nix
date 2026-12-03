@@ -1,13 +1,14 @@
-{ lib
-, stdenv
-, pnpm_12
-, fetchPnpmDeps
-, pnpmConfigHook
-, makeWrapper
-, nodejs-slim_26
-, fetchFromGitHub
-, turbo
-, nix-update-script
+{
+  lib,
+  stdenv,
+  pnpm_12,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  makeWrapper,
+  nodejs-slim_26,
+  fetchFromGitHub,
+  turbo,
+  nix-update-script,
 }:
 let
   pnpm = pnpm_12.override { nodejs-slim = nodejs-slim_26; };

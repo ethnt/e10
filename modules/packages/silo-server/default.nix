@@ -1,20 +1,21 @@
-{ buildGo127Module
-, fetchFromGitHub
-, stdenvNoCC
-, fetchPnpmDeps
-, pnpm_10
-, nodejs_24
-, pnpmConfigHook
-, makeBinaryWrapper
-, pkg-config
-, vips
-, lib
-, git
-, bash
-, jellyfin-ffmpeg
-, jellyfin-web
-, fetchNpmDeps
-, nix-update-script
+{
+  buildGo127Module,
+  fetchFromGitHub,
+  stdenvNoCC,
+  fetchPnpmDeps,
+  pnpm_10,
+  nodejs_24,
+  pnpmConfigHook,
+  makeBinaryWrapper,
+  pkg-config,
+  vips,
+  lib,
+  git,
+  bash,
+  jellyfin-ffmpeg,
+  jellyfin-web,
+  fetchNpmDeps,
+  nix-update-script,
 }:
 
 buildGo127Module rec {
@@ -136,44 +137,46 @@ buildGo127Module rec {
         license = "GPL-2.0";
       };
     in
-    jellyfin-web.overrideAttrs (final: prev: {
-      pname = "silo-jellyfin-web";
-      inherit (metadata) version;
+    jellyfin-web.overrideAttrs (
+      final: prev: {
+        pname = "silo-jellyfin-web";
+        inherit (metadata) version;
 
-      src = fetchFromGitHub {
-        owner = "jellyfin";
-        repo = "jellyfin-web";
-        inherit (metadata) tag;
-        hash = "sha256-WR62ZkhLVn0+cbY0FEDvKcmCGb78tIiK2wIc5Y6rUn8=";
-      };
+        src = fetchFromGitHub {
+          owner = "jellyfin";
+          repo = "jellyfin-web";
+          inherit (metadata) tag;
+          hash = "sha256-WR62ZkhLVn0+cbY0FEDvKcmCGb78tIiK2wIc5Y6rUn8=";
+        };
 
-      npmDeps = fetchNpmDeps {
-        name = "silo-jellyfin-web-${metadata.version}-npm-deps";
-        inherit (final) src;
-        hash = "sha256-xsDGITy7W/CTER/c3qa3aD0L297s5OflePPgfRIV+Y8=";
-      };
+        npmDeps = fetchNpmDeps {
+          name = "silo-jellyfin-web-${metadata.version}-npm-deps";
+          inherit (final) src;
+          hash = "sha256-xsDGITy7W/CTER/c3qa3aD0L297s5OflePPgfRIV+Y8=";
+        };
 
-      patches = (prev.patches or [ ]) ++ [ ./jellyfin-web-seek-reanchor.patch ];
+        patches = (prev.patches or [ ]) ++ [ ./jellyfin-web-seek-reanchor.patch ];
 
-      postInstall = (prev.postInstall or "") + ''
-        dir=$out/share/jellyfin-web
-        cp LICENSE $dir/LICENSE
-        cat > $dir/SILO-JELLYFIN-WEB.json <<'EOF'
-        ${builtins.toJSON metadata}
-        EOF
-        cat > $dir/SILO-JELLYFIN-WEB-SOURCE.txt <<'EOF'
-        Jellyfin Web compatibility component
+        postInstall = (prev.postInstall or "") + ''
+          dir=$out/share/jellyfin-web
+          cp LICENSE $dir/LICENSE
+          cat > $dir/SILO-JELLYFIN-WEB.json <<'EOF'
+          ${builtins.toJSON metadata}
+          EOF
+          cat > $dir/SILO-JELLYFIN-WEB-SOURCE.txt <<'EOF'
+          Jellyfin Web compatibility component
 
-        Source: ${metadata.source_url}
-        Tag: ${metadata.tag}
-        Commit: ${metadata.commit_sha}
-        License: ${metadata.license}
-        Build: ${metadata.build_command}
-        Modified: true
-        Patches: ${lib.concatStringsSep ", " metadata.patches}
-        EOF
-      '';
-    });
+          Source: ${metadata.source_url}
+          Tag: ${metadata.tag}
+          Commit: ${metadata.commit_sha}
+          License: ${metadata.license}
+          Build: ${metadata.build_command}
+          Modified: true
+          Patches: ${lib.concatStringsSep ", " metadata.patches}
+          EOF
+        '';
+      }
+    );
 
   meta.mainProgram = "silo";
 }

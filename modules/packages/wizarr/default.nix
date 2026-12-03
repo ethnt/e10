@@ -1,15 +1,16 @@
-{ lib
-, stdenv
-, fetchFromGitHub
-, fetchPypi
-, python313
-, python313Packages
-, nodejs
-, fetchNpmDeps
-, npmHooks
-, makeWrapper
-, cacert
-, nix-update-script
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  fetchPypi,
+  python313,
+  python313Packages,
+  nodejs,
+  fetchNpmDeps,
+  npmHooks,
+  makeWrapper,
+  cacert,
+  nix-update-script,
 }:
 let
   flask-apscheduler = python313Packages.buildPythonPackage rec {

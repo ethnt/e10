@@ -1,4 +1,8 @@
-{ buildGo126Module, fetchFromGitHub, nix-update-script }:
+{
+  buildGo126Module,
+  fetchFromGitHub,
+  nix-update-script,
+}:
 
 buildGo126Module rec {
   pname = "incus-apply";
