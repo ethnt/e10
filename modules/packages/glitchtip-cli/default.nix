@@ -1,4 +1,11 @@
-{ lib, rustPlatform, fetchFromGitLab, nix-update-script }:
+{
+  lib,
+  rustPlatform,
+  fetchFromGitLab,
+  pkg-config,
+  zstd,
+  nix-update-script,
+}:
 
 rustPlatform.buildRustPackage rec {
   pname = "glitchtip-cli";
@@ -12,6 +19,10 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-hSUUTbKPZKfS1n+iBRlYgQoOfeU+oHxDM6BysQmg2x4=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ zstd ];
 
   doCheck = false;
 

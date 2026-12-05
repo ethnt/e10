@@ -1,6 +1,6 @@
 {
   perSystem = { pkgs, ... }: {
-    packages = rec {
+    packages = {
       decluttarr = pkgs.callPackage ./decluttarr { };
       dupearr = pkgs.callPackage ./dupearr { };
       faster-whisper-medium = pkgs.callPackage ./faster-whisper-medium { };
@@ -11,13 +11,7 @@
       mazanoke = pkgs.callPackage ./mazanoke { };
       profilarr = pkgs.callPackage ./profilarr { };
       profilarr-parser = pkgs.callPackage ./profilarr-parser { };
-      stable-ts-whisperless = pkgs.python3Packages.callPackage ./stable-ts-whisperless { };
-      subgen = pkgs.callPackage ./subgen {
-        inherit stable-ts-whisperless;
-        # Choose only capabilities matching GPU on target host (whirlwind)
-        cudaCapabilities = [ "8.9" ];
-        cudnnSupport = true;
-      };
+      subgen = pkgs.callPackage ./subgen { };
       silo-server = pkgs.callPackage ./silo-server { };
       tracearr = pkgs.callPackage ./tracearr { };
       tracearr-basemap = pkgs.callPackage ./tracearr-basemap { };

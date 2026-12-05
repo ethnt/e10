@@ -1,10 +1,11 @@
-{ buildGo127Module
-, fetchFromGitHub
-, nodejs
-, fetchNpmDeps
-, npmHooks
-, nix-update-script
-, lib
+{
+  buildGo127Module,
+  fetchFromGitHub,
+  nodejs,
+  fetchNpmDeps,
+  npmHooks,
+  nix-update-script,
+  lib,
 }:
 
 buildGo127Module rec {

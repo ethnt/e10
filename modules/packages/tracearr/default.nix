@@ -1,13 +1,14 @@
-{ lib
-, stdenv
-, pnpm_12
-, fetchPnpmDeps
-, pnpmConfigHook
-, makeWrapper
-, nodejs-slim_26
-, fetchFromGitHub
-, turbo
-, nix-update-script
+{
+  lib,
+  stdenv,
+  pnpm_12,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  makeWrapper,
+  nodejs-slim_26,
+  fetchFromGitHub,
+  turbo,
+  nix-update-script,
 }:
 let
   pnpm = pnpm_12.override { nodejs-slim = nodejs-slim_26; };
@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
     inherit pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-/deUf9fBv/HYZFUDhO+fIECLuIDGcW9j6t60iYPT8rU=";
+    hash = "sha256-Hs8za10oqlOrfkWa+dKlb0SPqcXBTRRLzKXK7J5aSRE=";
   };
 
   strictDeps = true;
