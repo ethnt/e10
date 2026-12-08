@@ -1,5 +1,5 @@
-{
-  perSystem = { pkgs, ... }: {
+{ inputs, ... }: {
+  perSystem = { pkgs, system, ... }: {
     packages = {
       decluttarr = pkgs.callPackage ./decluttarr { };
       dupearr = pkgs.callPackage ./dupearr { };
@@ -15,7 +15,9 @@
       silo-server = pkgs.callPackage ./silo-server { };
       tracearr = pkgs.callPackage ./tracearr { };
       tracearr-basemap = pkgs.callPackage ./tracearr-basemap { };
-      tunarr = pkgs.callPackage ./tunarr { };
+      tunarr = pkgs.callPackage ./tunarr {
+        meilisearch = inputs.nixpkgs-multiverse.legacyPackages.${system}.fast.versions.meilisearch."1.30.0";
+      };
       unifi-os-server-image = pkgs.callPackage ./unifi-os-server-image { };
       wizarr = pkgs.callPackage ./wizarr { };
     };
