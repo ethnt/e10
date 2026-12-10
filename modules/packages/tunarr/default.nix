@@ -1,16 +1,17 @@
-{ lib
-, stdenv
-, fetchFromGitHub
-, fetchPnpmDeps
-, pnpm_11
-, pnpmConfigHook
-, nodejs_22
-, node-gyp
-, makeWrapper
-, python3
-, ffmpeg
-, meilisearch
-, nix-update-script
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  fetchPnpmDeps,
+  pnpm_11,
+  pnpmConfigHook,
+  nodejs_22,
+  node-gyp,
+  makeWrapper,
+  python3,
+  ffmpeg,
+  meilisearch,
+  nix-update-script,
 }:
 let
   nodejs = nodejs_22;
@@ -101,7 +102,7 @@ stdenv.mkDerivation rec {
     makeWrapper ${lib.getExe nodejs} $out/bin/tunarr \
       --add-flags $out/lib/tunarr/bundle.cjs \
       --prefix PATH : ${lib.makeBinPath [ ffmpeg ]} \
-      --set-default TUNARR_MEILISEARCH_PATH ${lib.getExe meilisearch} \
+      --set-default TUNARR_MEILISEARCH_PATH ${lib.getExe' meilisearch "meilisearch"} \
       --set-default NODE_ENV production
 
     runHook postInstall

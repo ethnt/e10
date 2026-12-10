@@ -1358,11 +1358,11 @@
     },
     "nixpkgs-multiverse": {
       "locked": {
-        "lastModified": 1795992158,
-        "narHash": "sha256-4ZOCrZNY0BVhUAd1QmE4D3A4t8DvcI2LflYMu1NEjNA=",
+        "lastModified": 1796612476,
+        "narHash": "sha256-ku0sYDZiWUbBKHxcdnWIpNq/jNcfvN7pzxcESYEPp6c=",
         "owner": "fzakaria",
         "repo": "nixpkgs-multiverse",
-        "rev": "14c5f364e49d7be945db488624a8a003f724240f",
+        "rev": "d945039c266008275528dc6701c0504829a01012",
         "type": "github"
       },
       "original": {

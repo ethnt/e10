@@ -1,9 +1,9 @@
-{ lib
-, fetchFromGitHub
-, makeWrapper
-, python3Packages
-, nix-update-script
-,
+{
+  lib,
+  fetchFromGitHub,
+  makeWrapper,
+  python3Packages,
+  nix-update-script,
 }:
 
 python3Packages.buildPythonApplication rec {

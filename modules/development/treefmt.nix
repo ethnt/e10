@@ -5,7 +5,6 @@
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     let
@@ -16,7 +15,6 @@
           beautysh.enable = true;
           deadnix.enable = true;
           nixfmt.enable = true;
-          nixpkgs-fmt.enable = true;
           prettier.enable = true;
           statix.enable = true;
           terraform.enable = true;
@@ -29,8 +27,6 @@
             "**/secrets.json"
             "**/secrets.yml"
           ];
-          nixfmt.excludes = [ "modules/packages/**/*.nix" ];
-          nixpkgs-fmt.includes = lib.mkOverride 10 [ "modules/packages/**/*.nix" ];
         };
       };
     in

@@ -1,15 +1,16 @@
-{ lib
-, stdenv
-, fetchFromGitHub
-, fetchPypi
-, python313
-, python313Packages
-, nodejs
-, fetchNpmDeps
-, npmHooks
-, makeWrapper
-, cacert
-, nix-update-script
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  fetchPypi,
+  python313,
+  python313Packages,
+  nodejs,
+  fetchNpmDeps,
+  npmHooks,
+  makeWrapper,
+  cacert,
+  nix-update-script,
 }:
 let
   flask-apscheduler = python313Packages.buildPythonPackage rec {
@@ -105,7 +106,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "wizarr";
-  version = "2026.10.1";
+  version = "2026.12.0";
 
   inherit src;
 

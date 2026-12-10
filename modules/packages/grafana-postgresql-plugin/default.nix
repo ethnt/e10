@@ -1,13 +1,17 @@
-{ stdenvNoCC, fetchurl, unzip }:
+{
+  stdenvNoCC,
+  fetchurl,
+  unzip,
+}:
 
 stdenvNoCC.mkDerivation rec {
   pname = "grafana-postgresql-datasource";
-  version = "13.0.4";
+  version = "14.0.0";
 
   src = fetchurl {
     name = "${pname}-${version}.zip";
     url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download";
-    hash = "sha256-4Mn3tWAin9eLcB+oA1UhJ9tKq0Z7sDbVBtjRJMYsf+s=";
+    hash = "sha256-6PfWW268noIU6qUAYA3SPtvr/vMjAiPcobrynvxHTkA=";
   };
 
   nativeBuildInputs = [ unzip ];

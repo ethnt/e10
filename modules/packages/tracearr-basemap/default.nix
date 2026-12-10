@@ -1,8 +1,9 @@
-{ lib
-, stdenvNoCC
-, cacert
-, curl
-, jq
+{
+  lib,
+  stdenvNoCC,
+  cacert,
+  curl,
+  jq,
 }:
 let
   version = "3.3.0";
@@ -14,7 +15,10 @@ stdenvNoCC.mkDerivation {
 
   dontUnpack = true;
 
-  nativeBuildInputs = [ curl jq ];
+  nativeBuildInputs = [
+    curl
+    jq
+  ];
 
   impureEnvVars = lib.fetchers.proxyImpureEnvVars;
 

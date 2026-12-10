@@ -1,4 +1,8 @@
-{ stdenv, fetchFromGitHub, nix-update-script }:
+{
+  stdenv,
+  fetchFromGitHub,
+  nix-update-script,
+}:
 
 stdenv.mkDerivation rec {
   pname = "mazaonke";
