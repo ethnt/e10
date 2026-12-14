@@ -38,6 +38,10 @@ in
               type = types.bool;
               default = true;
             };
+            appsec = mkOption {
+              type = types.bool;
+              default = true;
+            };
             acme = mkOption {
               type = types.submodule {
                 options = {
@@ -91,6 +95,7 @@ in
         '';
         extraConfig = ''
           ${optionalString value.crowdsec "crowdsec"}
+          ${optionalString (value.crowdsec && value.appsec) "appsec"}
 
           ${optionalString value.protected autheliaForwardAuth}
 
