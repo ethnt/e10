@@ -26,14 +26,6 @@
 
   services.glitchtip = {
     enable = true;
-    package = pkgs.glitchtip.overrideAttrs (old: {
-      # Provides the same fix as this commit. Once there's a new release (v6.1.9), this can be removed:
-      # https://gitlab.com/glitchtip/glitchtip-backend/-/commit/920a6c6e4bafc308e5226d9742aaea915eb12f64
-      postPatch = (old.postPatch or "") + ''
-        substituteInPlace apps/event_ingest/javascript_event_processor.py \
-          --replace-fail "frame.colno - 1," "frame.colno,"
-      '';
-    });
     settings = {
       GLITCHTIP_DOMAIN = "https://errors.e10.camp";
       CSRF_TRUSTED_ORIGINS = "https://errors.e10.camp";

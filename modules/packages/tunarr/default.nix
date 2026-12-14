@@ -20,20 +20,20 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "tunarr";
-  version = "2026.11.1";
+  version = "2026.11.3";
 
   src = fetchFromGitHub {
     owner = "chrisbenincasa";
     repo = "tunarr";
     tag = "v${version}";
-    hash = "sha256-ZzRc3pybrdR5oSYCeeAmtXs/qd0kDErZr3QDEvl5vbA=";
+    hash = "sha256-V33r1Bky1uCNe4KZuSQ+gUYD4byIcPlaNT7i8yJ1HU8=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-G3IKYN8xRXFPLOoBZhNSYriQLN/OaWsWodcDgPjFUM4=";
+    hash = "sha256-1Wwm9Fkkdb284anS0AF3ChRJy3yHOZIA0EW9Zd0LMcI=";
   };
 
   postPatch = ''
