@@ -116,9 +116,11 @@ in
     };
   };
 
-  networking.firewall.allowedTCPPorts = [
-    53
-    4022
-  ];
-  networking.firewall.allowedUDPPorts = [ 53 ];
+  networking.firewall = {
+    allowedTCPPorts = [
+      53
+      4022
+    ];
+    allowedUDPPorts = [ 53 ];
+  };
 }

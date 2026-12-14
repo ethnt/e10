@@ -87,19 +87,11 @@
         pyipp
       ];
 
-    customComponents =
-      with pkgs.home-assistant-custom-components;
-      [
-        frigate
-        hass_web_proxy
-      ]
-      ++ [
-        (pkgs.home-assistant.python3Packages.callPackage ./components/ha_nationalgrid.nix {
-          py-nationalgrid =
-            pkgs.home-assistant.python3Packages.callPackage ./packages/py-nationalgrid.nix
-              { };
-        })
-      ];
+    customComponents = with pkgs.home-assistant-custom-components; [
+      frigate
+      hass_web_proxy
+      ha_nationalgrid
+    ];
 
     customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [ advanced-camera-card ];
 

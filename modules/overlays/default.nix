@@ -31,6 +31,15 @@
               allowUnfree = true;
             };
           };
+
+          pythonExtension = pyfinal: pyprev: {
+            py-nationalgrid = pyfinal.callPackage ../packages/py-nationalgrid { };
+
+            # https://github.com/NixOS/nixpkgs/issues/542586
+            paho-mqtt = pyprev.paho-mqtt.overridePythonAttrs (_: {
+              doCheck = false;
+            });
+          };
         in
         {
           multiverse = inputs.nixpkgs-multiverse.lib.mkMultiverse {
@@ -38,9 +47,13 @@
             config.allowUnfree = true;
           };
 
+          # Not inherited, since `nixpkgs-master` doesn't see `pythonPackagesExtensions`
+          home-assistant = nixpkgs-master.home-assistant.override {
+            packageOverrides = pythonExtension;
+          };
+
           inherit (nixpkgs-master)
             gatus
-            handbrake
             immich
             karakeep
             netbox
@@ -48,11 +61,11 @@
             prowlarr
             radarr
             sonarr
-            cleanuparr
             ;
 
           inherit (nixpkgs-stable) vector;
 
+          # https://github.com/NixOS/nixpkgs/pull/567739
           dcgm = pkgs.dcgm.overrideAttrs { doCheck = false; };
 
           inherit (self'.packages)
@@ -66,7 +79,6 @@
             mazanoke
             profilarr
             profilarr-parser
-            prometheus-plex-exporter
             silo-server
             subgen
             tracearr
@@ -76,43 +88,11 @@
             wizarr
             ;
 
-          pythonPackagesExtensions = pkgs.pythonPackagesExtensions ++ [
-            (_pyfinal: pyprev: {
-              # https://github.com/NixOS/nixpkgs/issues/542586
-              paho-mqtt = pyprev.paho-mqtt.overridePythonAttrs (_: {
-                doCheck = false;
-              });
+          home-assistant-custom-components = pkgs.home-assistant-custom-components // {
+            inherit (self'.packages) ha_nationalgrid;
+          };
 
-              # GlitchTip 6.2.6 requires django-organizations ~= 2.7 for `aadd_user`
-              django-organizations = pyprev.django-organizations.overridePythonAttrs (old: rec {
-                version = "2.7.0";
-                src = old.src.override {
-                  tag = "v${version}";
-                  hash = "sha256-q9E3Dc9Vg3OrQvzXvmz6L1SlY5Cm1wz4CkJAIR5/xA4=";
-                };
-              });
-
-              # Requires django-async-backend 6.1.5, otherwise get an error like this:
-              #   RuntimeError: An async connection can only be used by the task that created it
-              django-async-backend = pyprev.django-async-backend.overridePythonAttrs (old: rec {
-                version = "6.1.5";
-                src = old.src.override {
-                  tag = "v${version}";
-                  hash = "sha256-kjR0IFQjjTS+2M+2SdzzyDLR/PQtWIU9eUYgLK9PIs8=";
-                };
-              });
-
-              # Tapo cameras get stuck failing every query after a timeout in 0.11.0.1:
-              #   https://github.com/home-assistant/core/issues/186172
-              python-kasa = pyprev.python-kasa.overridePythonAttrs (old: rec {
-                version = "0.12.0";
-                src = old.src.override {
-                  tag = version;
-                  hash = "sha256-z984z3Rqh5wZ+Tbum+vOaJjXOL8ljX1g/HkhdlQi4rI=";
-                };
-              });
-            })
-          ];
+          pythonPackagesExtensions = pkgs.pythonPackagesExtensions ++ [ pythonExtension ];
 
           # https://github.com/yt-dlp/yt-dlp/pull/16682
           yt-dlp = pkgs.yt-dlp.overrideAttrs (old: {
