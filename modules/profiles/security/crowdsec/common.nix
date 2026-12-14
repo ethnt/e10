@@ -47,4 +47,6 @@
       ];
     };
   };
+
+  systemd.services.crowdsec.restartTriggers = [ (builtins.toJSON config.services.crowdsec.hub) ];
 }

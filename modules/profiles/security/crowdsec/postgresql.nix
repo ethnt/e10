@@ -18,6 +18,10 @@
     db_name = "crowdsec";
     host = "/run/postgresql";
     port = 5432;
+    flush = {
+      max_age = "0s";
+      max_items = 2147483647;
+    };
   };
 
   systemd.services.crowdsec = {
