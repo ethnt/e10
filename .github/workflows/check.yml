@@ -18,6 +18,7 @@ jobs:
         extra_nix_config: |-
           accept-flake-config = true
           max-jobs = auto
+          sandbox = false
     - name: Add SSH keys to ssh-agent
       uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555
       with:

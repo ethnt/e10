@@ -29,6 +29,7 @@ in
             extra_nix_config = ''
               accept-flake-config = true
               max-jobs = auto
+              sandbox = false
             '';
           };
         }
