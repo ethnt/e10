@@ -142,11 +142,6 @@
     after = [ "sops-nix.service" ];
   };
 
-  networking.firewall = {
-    allowedTCPPorts = [ config.services.loki.configuration.server.http_listen_port ];
-    allowedUDPPorts = [ config.services.loki.configuration.server.http_listen_port ];
-  };
-
   services.restic.backups = {
     system-omnibus.exclude = [ "/var/lib/loki/wal" ];
     system-rsync-net.exclude = [ "/var/lib/loki/wal" ];

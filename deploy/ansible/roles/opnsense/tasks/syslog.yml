@@ -1,12 +1,19 @@
 ---
-- name: Configure syslog
+- name: Remove public syslog target
   oxlorg.opnsense.syslog:
     match_fields: ["target", "port"]
     target: "monitor.e10.camp"
     port: 514
+    state: absent
+
+- name: Configure syslog
+  oxlorg.opnsense.syslog:
+    match_fields: ["target", "port"]
+    target: "monitor.tailc3772.ts.net"
+    port: 514
     transport: "udp4"
     level: ["info", "notice", "warn", "err", "crit", "alert", "emerg"]
-    description: "[Ansible] rsyslogd on monitor.e10.camp"
+    description: "[Ansible] rsyslogd on monitor.tailc3772.ts.net"
     facility:
       - "auth"
       - "authpriv"

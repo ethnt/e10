@@ -85,8 +85,8 @@
       filesOptions = "rw,sync,no_subtree_check,insecure,crossmnt,all_squash,anonuid=${toString config.users.users.files.uid},anongid=${toString config.users.groups.files.gid}";
     in
     ''
-      ${config.disko.devices.zpool.blockbuster.datasets.root.mountpoint} 192.168.0.0/16(${blockbusterOptions}) 100.0.0.0/8(${blockbusterOptions}) 10.10.0.0/16(${blockbusterOptions})
-      ${config.disko.devices.zpool.files.datasets.root.mountpoint} 192.168.0.0/16(${filesOptions}) 100.0.0.0/8(${filesOptions}) 10.10.0.0/16(${filesOptions})
+      ${config.disko.devices.zpool.blockbuster.datasets.root.mountpoint} 192.168.0.0/16(${blockbusterOptions}) 100.64.0.0/10(${blockbusterOptions}) 10.10.0.0/16(${blockbusterOptions})
+      ${config.disko.devices.zpool.files.datasets.root.mountpoint} 192.168.0.0/16(${filesOptions}) 100.64.0.0/10(${filesOptions}) 10.10.0.0/16(${filesOptions})
     '';
 
   services.samba.settings = {
