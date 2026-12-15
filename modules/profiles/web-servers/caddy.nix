@@ -2,9 +2,7 @@
   services.caddy = {
     enable = true;
     globalConfig = ''
-      admin :2019 {
-        origins 127.0.0.1 http://:2019 100.0.0.0/8
-      }
+      admin localhost:2019
 
       debug
 
@@ -13,17 +11,17 @@
       }
 
       servers {
-        trusted_proxies static private_ranges 100.0.0.0/8
+        trusted_proxies static private_ranges 100.64.0.0/10
       }
     '';
     email = "admin@e10.camp";
+    metricsPort = 2021;
   };
 
   networking.firewall = {
     allowedTCPPorts = [
       80
       443
-      2019
     ];
     allowedUDPPorts = [
       80

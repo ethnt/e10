@@ -21,9 +21,9 @@
 
   services.gatus = {
     enable = true;
-    openFirewall = true;
     environmentFile = config.sops.templates."gatus/environment_file".path;
     settings = {
+      web.address = "127.0.0.1";
       metrics = true;
       storage = {
         type = "postgres";

@@ -58,7 +58,7 @@ in
           gateway = [
             (mkEndpoint {
               name = "Caddy";
-              url = "http://gateway:2019/config";
+              url = "http://gateway:2021/metrics";
               group = "Gateway";
             })
             (mkEndpoint {
@@ -292,7 +292,7 @@ in
             })
             (mkEndpoint {
               name = "Caddy";
-              url = "http://matrix:2019/config";
+              url = "http://matrix:2021/metrics";
               group = "Matrix";
             })
             (mkEndpoint {
@@ -407,7 +407,7 @@ in
             })
             (mkEndpoint {
               name = "Caddy";
-              url = "http://monitor:2019/config";
+              url = "http://monitor:2021/metrics";
               group = "Monitor";
             })
             (mkEndpoint {

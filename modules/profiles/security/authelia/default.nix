@@ -62,7 +62,7 @@
               "10.0.0.0/8"
               "172.16.0.0/12"
               "192.168.0.0/18"
-              "100.0.0.0/8"
+              "100.64.0.0/10"
             ];
           }
         ];
@@ -80,10 +80,7 @@
         inactivity = "1h";
         expiration = "1d";
         remember_me = "2M";
-        redis = {
-          host = "0.0.0.0";
-          port = toString config.services.redis.servers."authelia-${config.networking.hostName}".port;
-        };
+        redis.host = config.services.redis.servers."authelia-${config.networking.hostName}".unixSocket;
       };
 
       notifier.smtp = {
@@ -116,7 +113,8 @@
     {
       requires = deps;
       after = deps;
+      serviceConfig.SupplementaryGroups = [
+        config.services.redis.servers."authelia-${config.networking.hostName}".group
+      ];
     };
-
-  networking.firewall.allowedTCPPorts = [ 9959 ];
 }

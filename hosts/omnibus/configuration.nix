@@ -24,10 +24,9 @@
       profiles.telemetry.prometheus-zfs-exporter
       profiles.telemetry.smartd
       profiles.users.blockbuster
-      profiles.users.ethan
+      profiles.users.ethan.default
       profiles.users.files
-      profiles.users.nicole
-      profiles.users.proxmox
+      profiles.users.proxmox.default
     ]
     ++ [
       ./hardware-configuration.nix
@@ -85,8 +84,8 @@
       filesOptions = "rw,sync,no_subtree_check,insecure,crossmnt,all_squash,anonuid=${toString config.users.users.files.uid},anongid=${toString config.users.groups.files.gid}";
     in
     ''
-      ${config.disko.devices.zpool.blockbuster.datasets.root.mountpoint} 192.168.0.0/16(${blockbusterOptions}) 100.0.0.0/8(${blockbusterOptions}) 10.10.0.0/16(${blockbusterOptions})
-      ${config.disko.devices.zpool.files.datasets.root.mountpoint} 192.168.0.0/16(${filesOptions}) 100.0.0.0/8(${filesOptions}) 10.10.0.0/16(${filesOptions})
+      ${config.disko.devices.zpool.blockbuster.datasets.root.mountpoint} 192.168.0.0/16(${blockbusterOptions}) 100.64.0.0/10(${blockbusterOptions}) 10.10.0.0/16(${blockbusterOptions})
+      ${config.disko.devices.zpool.files.datasets.root.mountpoint} 192.168.0.0/16(${filesOptions}) 100.64.0.0/10(${filesOptions}) 10.10.0.0/16(${filesOptions})
     '';
 
   services.samba.settings = {
@@ -109,17 +108,6 @@
       "directory mask" = "0755";
       "force user" = config.users.users.ethan.name;
       "valid users" = config.users.users.ethan.name;
-    };
-
-    nicole = {
-      path = "/data/files/nicole";
-      browseable = "yes";
-      "read only" = "no";
-      "guest ok" = "no";
-      "create mask" = "0644";
-      "directory mask" = "0755";
-      "force user" = config.users.users.nicole.name;
-      "force group" = config.users.users.nicole.group;
     };
   };
 

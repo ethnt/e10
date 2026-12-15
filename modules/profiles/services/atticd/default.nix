@@ -9,6 +9,7 @@ in
     atticd_credentials_file = {
       format = "yaml";
       sopsFile = ./secrets.yml;
+      restartUnits = [ "atticd.service" ];
     };
   };
 

@@ -7,7 +7,17 @@
 {
   imports = [ profiles.databases.postgresql ];
 
+  sops.secrets.blocky_postgres_grafana_password = {
+    sopsFile = ./secrets.yml;
+    format = "yaml";
+    owner = "postgres";
+  };
+
   services.postgresql = {
+    # Grafana on monitor reads the query log over the tailnet
+    authentication = ''
+      host blocky grafana 100.64.0.0/10 scram-sha-256
+    '';
     extensions =
       ps: with ps; [
         timescaledb
@@ -47,6 +57,35 @@
       Restart = "on-failure";
       RestartSec = "1";
     };
+  };
+
+  systemd.services."blocky-grafana-db-grants" = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "postgresql.target" ];
+    requires = [ "postgresql.target" ];
+    environment.PGPORT = toString config.services.postgresql.settings.port;
+    path = [ config.services.postgresql.package ];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "postgres";
+    };
+    script = ''
+      psql -v ON_ERROR_STOP=1 blocky <<'EOF'
+        \set password `cat ${config.sops.secrets.blocky_postgres_grafana_password.path}`
+        DO $$ BEGIN
+          IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'grafana') THEN
+            CREATE ROLE grafana WITH LOGIN;
+          END IF;
+        END $$;
+        ALTER ROLE grafana WITH PASSWORD :'password';
+        GRANT CONNECT ON DATABASE blocky TO grafana;
+        GRANT USAGE ON SCHEMA public TO grafana;
+        GRANT SELECT ON ALL TABLES IN SCHEMA public TO grafana;
+        GRANT SELECT, USAGE ON ALL SEQUENCES IN SCHEMA public TO grafana;
+        ALTER DEFAULT PRIVILEGES FOR ROLE blocky IN SCHEMA public GRANT SELECT ON TABLES TO grafana;
+        ALTER DEFAULT PRIVILEGES FOR ROLE blocky IN SCHEMA public GRANT SELECT, USAGE ON SEQUENCES TO grafana;
+      EOF
+    '';
   };
 
   services.postgresqlBackup.databases = [ "blocky" ];

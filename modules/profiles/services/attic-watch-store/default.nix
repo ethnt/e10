@@ -3,6 +3,7 @@
     attic_e10_auth_token = {
       sopsFile = ./secrets.yml;
       format = "yaml";
+      restartUnits = [ "attic-watch-store.service" ];
     };
 
     attic_netrc_file = {

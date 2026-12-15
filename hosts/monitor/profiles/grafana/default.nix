@@ -20,6 +20,7 @@
       grafana_smtp2go_password = sopsConfig;
       grafana_authelia_client_secret = sopsConfig;
       grafana_controller_mosquitto_password = sopsConfig;
+      grafana_controller_postgres_password = sopsConfig;
     };
 
   services.grafana = {
@@ -82,23 +83,26 @@
             type = "postgres";
             access = "proxy";
             url = hosts.controller.config.networking.hostName;
-            user = "blocky";
+            user = "grafana";
             postgresVersion = 1500;
             jsonData = {
-              user = "blocky";
+              user = "grafana";
               database = "blocky";
               sslmode = "disable";
+            };
+            secureJsonData = {
+              password = "$__file{${config.sops.secrets.grafana_controller_postgres_password.path}}";
             };
           }
           {
             name = "PostgreSQL (CrowdSec)";
             type = "postgres";
             access = "proxy";
-            url = hosts.monitor.config.networking.hostName;
-            user = "crowdsec";
+            url = "localhost";
+            user = "grafana";
             postgresVersion = 1800;
             jsonData = {
-              user = "crowdsec";
+              user = "grafana";
               database = "crowdsec";
               sslmode = "disable";
             };

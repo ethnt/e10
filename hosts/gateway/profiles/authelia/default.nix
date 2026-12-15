@@ -358,19 +358,11 @@
         {
           domain = "fileflows.e10.camp";
           policy = "bypass";
-          resources = [
-            "^/manifest.json"
-            "^/api([/?].*)?$"
-          ];
+          resources = [ "^/manifest.json" ];
         }
         {
           domain = "fileflows.e10.camp";
           policy = "two_factor";
-        }
-        {
-          domain = "fileflows.e10.camp";
-          policy = "bypass";
-          methods = [ "HEAD" ];
         }
         {
           domain = "pdf.e10.camp";

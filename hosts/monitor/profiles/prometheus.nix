@@ -194,9 +194,9 @@
       static_configs = [
         {
           targets = [
-            "${hosts.matrix.config.networking.hostName}:2019"
-            "${hosts.monitor.config.networking.hostName}:2019"
-            "${hosts.gateway.config.networking.hostName}:2019"
+            "${hosts.matrix.config.networking.hostName}:${toString hosts.matrix.config.services.caddy.metricsPort}"
+            "${hosts.monitor.config.networking.hostName}:${toString hosts.monitor.config.services.caddy.metricsPort}"
+            "${hosts.gateway.config.networking.hostName}:${toString hosts.gateway.config.services.caddy.metricsPort}"
           ];
         }
       ];
@@ -240,20 +240,11 @@
     }
     {
       job_name = "redis";
-      metrics_path = "/scrape";
-      static_configs = [ { targets = [ "redis://controller:6379" ]; } ];
-      relabel_configs = [
+      static_configs = [
         {
-          source_labels = [ "__address__" ];
-          target_label = "__param_target";
-        }
-        {
-          source_labels = [ "__param_target" ];
-          target_label = "instance";
-        }
-        {
-          target_label = "__address__";
-          replacement = "${hosts.monitor.config.networking.hostName}:${toString hosts.monitor.config.services.prometheus.exporters.redis.port}";
+          targets = [
+            "${hosts.controller.config.networking.hostName}:${toString hosts.controller.config.services.prometheus.exporters.redis.port}"
+          ];
         }
       ];
     }
@@ -273,7 +264,7 @@
       static_configs = [
         {
           targets = [
-            "${hosts.monitor.config.networking.hostName}:${toString hosts.monitor.config.services.gatus.settings.web.port}"
+            "localhost:${toString hosts.monitor.config.services.gatus.settings.web.port}"
           ];
         }
       ];

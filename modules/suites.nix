@@ -16,7 +16,7 @@
     profiles.telemetry.prometheus-node-exporter
     profiles.telemetry.vector.common
     profiles.telemetry.vector.journald
-    profiles.users.root
+    profiles.users.root.default
   ];
 
   web = [

@@ -18,9 +18,4 @@
       input(type="imtcp" port="514" ruleset="remote")
     '';
   };
-
-  networking.firewall = {
-    allowedTCPPorts = [ 514 ];
-    allowedUDPPorts = [ 514 ];
-  };
 }

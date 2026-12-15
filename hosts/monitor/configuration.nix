@@ -21,7 +21,6 @@
       profiles.security.crowdsec.integrations.caddy
       profiles.security.crowdsec.server
       profiles.telemetry.prometheus-ping-exporter
-      profiles.telemetry.prometheus-redis-exporter
       profiles.telemetry.vector.syslog
     ]
     ++ [
