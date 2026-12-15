@@ -273,7 +273,7 @@
       static_configs = [
         {
           targets = [
-            "${hosts.monitor.config.networking.hostName}:${toString hosts.monitor.config.services.gatus.settings.web.port}"
+            "localhost:${toString hosts.monitor.config.services.gatus.settings.web.port}"
           ];
         }
       ];
