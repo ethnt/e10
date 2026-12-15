@@ -30,15 +30,11 @@
           Persistent = true;
           RandomizedDelaySec = "1h";
         };
-        pruneOpts = [
-          "--keep-daily 3"
-          "--keep-weekly 2"
-          "--keep-monthly 2"
-        ];
         exporter.enable = true;
       };
     in
     {
+      # The REST server is append-only and prunes these itself
       system-omnibus = lib.recursiveUpdate {
         repository = "rest:http://omnibus:8000/${config.networking.hostName}/system";
         environmentFile = config.sops.templates.omnibus_rest_server_environment_file.path;
@@ -48,6 +44,11 @@
       system-rsync-net = lib.recursiveUpdate {
         repository = "sftp://de2228@de2228.rsync.net/${config.networking.hostName}/system";
         extraOptions = [ "sftp.args='-i ${config.sops.secrets.rsync_net_ssh_key.path}'" ];
+        pruneOpts = [
+          "--keep-daily 3"
+          "--keep-weekly 2"
+          "--keep-monthly 2"
+        ];
         exporter = {
           enable = true;
           port = 9754;
