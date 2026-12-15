@@ -1,15 +1,21 @@
 { config, ... }: {
-  services.redis.servers.blocky = {
-    enable = true;
-    openFirewall = true;
-    bind = "0.0.0.0";
-    port = 6379;
-    settings = {
-      protected-mode = false;
-    };
-  };
+  services.redis.servers.blocky.enable = true;
 
   services.blocky.settings.redis = {
-    address = "${config.services.redis.servers.blocky.bind}:${toString config.services.redis.servers.blocky.port}";
+    address = config.services.redis.servers.blocky.unixSocket;
   };
+
+  systemd.services.blocky = {
+    after = [ "redis-blocky.service" ];
+    serviceConfig.SupplementaryGroups = [ config.services.redis.servers.blocky.group ];
+  };
+
+  services.prometheus.exporters.redis = {
+    enable = true;
+    extraFlags = [ "--redis.addr=unix://${config.services.redis.servers.blocky.unixSocket}" ];
+  };
+
+  systemd.services.prometheus-redis-exporter.serviceConfig.SupplementaryGroups = [
+    config.services.redis.servers.blocky.group
+  ];
 }
