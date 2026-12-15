@@ -194,9 +194,9 @@
       static_configs = [
         {
           targets = [
-            "${hosts.matrix.config.networking.hostName}:2019"
-            "${hosts.monitor.config.networking.hostName}:2019"
-            "${hosts.gateway.config.networking.hostName}:2019"
+            "${hosts.matrix.config.networking.hostName}:${toString hosts.matrix.config.services.caddy.metricsPort}"
+            "${hosts.monitor.config.networking.hostName}:${toString hosts.monitor.config.services.caddy.metricsPort}"
+            "${hosts.gateway.config.networking.hostName}:${toString hosts.gateway.config.services.caddy.metricsPort}"
           ];
         }
       ];

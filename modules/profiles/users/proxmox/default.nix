@@ -2,6 +2,7 @@
   sops.secrets.proxmox_hashed_password = {
     sopsFile = ./secrets.json;
     mode = "0700";
+    neededForUsers = true;
   };
 
   users.groups.proxmox = {

@@ -2,9 +2,7 @@
   services.caddy = {
     enable = true;
     globalConfig = ''
-      admin :2019 {
-        origins 127.0.0.1 http://:2019 100.64.0.0/10
-      }
+      admin localhost:2019
 
       debug
 
@@ -17,6 +15,7 @@
       }
     '';
     email = "admin@e10.camp";
+    metricsPort = 2021;
   };
 
   networking.firewall = {

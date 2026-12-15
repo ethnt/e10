@@ -2,6 +2,7 @@
   sops.secrets.ethan_hashed_password = {
     sopsFile = ./secrets.json;
     mode = "0700";
+    neededForUsers = true;
   };
 
   users.users.ethan = {
