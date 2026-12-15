@@ -17,6 +17,7 @@
       profiles.observability.uptime-kuma
       profiles.security.crowdsec.bouncers.caddy
       profiles.security.crowdsec.bouncers.firewall
+      profiles.security.crowdsec.integrations.authelia
       profiles.security.crowdsec.integrations.caddy
       profiles.security.crowdsec.server
       profiles.telemetry.prometheus-ping-exporter

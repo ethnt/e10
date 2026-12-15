@@ -6,7 +6,6 @@
       collections = [
         "crowdsecurity/linux"
         "crowdsecurity/iptables"
-        "crowdsecurity/auditd"
         "crowdsecurity/sshd"
       ];
     };
@@ -44,9 +43,17 @@
           journalctl_filter = [ "_SYSTEMD_UNIT=sshd.service" ];
           labels.type = "syslog";
         }
+        {
+          source = "journalctl";
+          journalctl_filter = [ "_TRANSPORT=kernel" ];
+          labels.type = "syslog";
+        }
       ];
     };
   };
+
+  # Feeds `crowdsecurity/iptables` with "refused connection: IN=..." kernel logs for port scan detection
+  networking.firewall.logRefusedConnections = true;
 
   systemd.services.crowdsec.restartTriggers = [ (builtins.toJSON config.services.crowdsec.hub) ];
 }
