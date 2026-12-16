@@ -23,6 +23,10 @@ in
           };
         }
         {
+          name = "Allow unprivileged user namespaces";
+          run = "sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0";
+        }
+        {
           name = "Install Lix";
           uses = actions.install-lix;
           "with" = {
