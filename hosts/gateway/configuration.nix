@@ -11,9 +11,11 @@
     ++ hcloud
     ++ web
     ++ (with profiles; [
+      security.auditd
       security.crowdsec.agent
       security.crowdsec.bouncers.caddy
       security.crowdsec.bouncers.firewall
+      security.crowdsec.integrations.auditd
       security.crowdsec.integrations.authelia
       security.crowdsec.integrations.caddy
       security.lldap.default

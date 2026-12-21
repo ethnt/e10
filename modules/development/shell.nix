@@ -28,6 +28,7 @@
         nurl
         sops
         statix
+        vulnix
         zstd
       ];
 

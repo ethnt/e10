@@ -264,11 +264,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789331947,
-        "narHash": "sha256-MeZm0C9pj7Ks5Z2qWrJTL6LCZolaEpCBAW4u3aiBe8g=",
+        "lastModified": 1797799641,
+        "narHash": "sha256-Cj5XZbb0ITvUKvhbF+DlBErYUvB0mbbJ0ks58kCkGUU=",
         "ref": "refs/heads/main",
-        "rev": "1ec13a6c6b81ad62e3b92f6f7037b55b4853b34b",
-        "revCount": 4,
+        "rev": "33ac9e32a300dca84c7bec821bb0586bc1de7844",
+        "revCount": 7,
         "type": "git",
         "url": "ssh://git@github.com/ethnt/e10-secrets"
       },

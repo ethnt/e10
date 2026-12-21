@@ -50,7 +50,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT count(*) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))"
+                        "rawSql": "SELECT count(*) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))"
                       },
                       "version": "v0"
                     },
@@ -134,7 +134,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT source_country AS country, count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_country <> ''\nGROUP BY 1 ORDER BY alerts DESC LIMIT 15"
+                        "rawSql": "SELECT source_country AS country, count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_country <> ''\nGROUP BY 1 ORDER BY alerts DESC LIMIT 15"
                       },
                       "version": "v0"
                     },
@@ -358,7 +358,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT source_as_name AS network, count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_as_name <> ''\nGROUP BY 1 ORDER BY alerts DESC LIMIT 15"
+                        "rawSql": "SELECT source_as_name AS network, count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_as_name <> ''\nGROUP BY 1 ORDER BY alerts DESC LIMIT 15"
                       },
                       "version": "v0"
                     },
@@ -470,7 +470,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT a.source_ip AS \"IP\", a.source_country AS \"CC\",\n       a.source_as_name AS \"Network\", count(*) AS \"Hits\",\n       count(DISTINCT a.scenario) AS \"Scenarios\", MAX(a.created_at) AS \"Last seen\",\n       (SELECT d.type FROM decisions d WHERE d.value = a.source_ip AND d.until > now() ORDER BY d.until DESC LIMIT 1) AS \"Decision\"\nFROM alerts a WHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY a.source_ip, a.source_country, a.source_as_name\nORDER BY count(*) DESC LIMIT 100"
+                        "rawSql": "SELECT a.source_ip AS \"IP\", a.source_country AS \"CC\",\n       a.source_as_name AS \"Network\", count(*) AS \"Hits\",\n       count(DISTINCT a.scenario) AS \"Scenarios\", MAX(a.created_at) AS \"Last seen\",\n       (SELECT d.type FROM decisions d WHERE d.value = a.source_ip AND d.until > now() ORDER BY d.until DESC LIMIT 1) AS \"Decision\"\nFROM alerts a WHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND a.source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY a.source_ip, a.source_country, a.source_as_name\nORDER BY count(*) DESC LIMIT 100"
                       },
                       "version": "v0"
                     },
@@ -702,7 +702,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT a.created_at AS \"Time\", a.source_ip AS \"IP\", a.source_country AS \"CC\",\n       a.source_as_name AS \"Network\",\n       REPLACE(REPLACE(a.scenario, 'crowdsecurity/', ''), 'LePresidente/', '') AS \"Scenario\",\n       COALESCE((SELECT d.type FROM decisions d WHERE d.value = a.source_ip AND d.until > now() ORDER BY d.until DESC LIMIT 1), '-') AS \"Decision\",\n       substring(mu.value FROM '^\\[\"((?:[^\"\\\\]|\\\\.)*)\"') AS \"URL / path\",\n       a.events_count AS \"Events\", a.capacity AS \"Capacity\"\nFROM alerts a\nLEFT JOIN meta mu ON mu.alert_metas = a.id AND mu.key = 'target_uri'\nWHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nORDER BY a.id DESC LIMIT 200"
+                        "rawSql": "SELECT a.created_at AS \"Time\", a.source_ip AS \"IP\", a.source_country AS \"CC\",\n       a.source_as_name AS \"Network\",\n       REPLACE(REPLACE(a.scenario, 'crowdsecurity/', ''), 'LePresidente/', '') AS \"Scenario\",\n       COALESCE((SELECT d.type FROM decisions d WHERE d.value = a.source_ip AND d.until > now() ORDER BY d.until DESC LIMIT 1), '-') AS \"Decision\",\n       substring(mu.value FROM '^\\[\"((?:[^\"\\\\]|\\\\.)*)\"') AS \"URL / path\",\n       a.events_count AS \"Events\", a.capacity AS \"Capacity\"\nFROM alerts a\nLEFT JOIN meta mu ON mu.alert_metas = a.id AND mu.key = 'target_uri'\nWHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND a.source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nORDER BY a.id DESC LIMIT 200"
                       },
                       "version": "v0"
                     },
@@ -800,7 +800,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT m.machine_id AS agent, count(*) AS alerts\nFROM alerts a JOIN machines m ON m.id = a.machine_alerts\nWHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY m.machine_id ORDER BY alerts DESC"
+                        "rawSql": "SELECT m.machine_id AS agent, count(*) AS alerts\nFROM alerts a JOIN machines m ON m.id = a.machine_alerts\nWHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND a.source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY m.machine_id ORDER BY alerts DESC"
                       },
                       "version": "v0"
                     },
@@ -1010,7 +1010,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "WITH ag AS (\n  SELECT m.machine_id AS name, COUNT(a.id) AS n,\n         ROW_NUMBER() OVER (ORDER BY COUNT(a.id) DESC, m.machine_id) AS rn\n  FROM machines m\n  LEFT JOIN alerts a ON a.machine_alerts = m.id AND $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\n  GROUP BY m.machine_id\n), bo AS (\n  SELECT split_part(name, '@', 1) AS name,\n         ROW_NUMBER() OVER (ORDER BY MAX(last_pull) DESC NULLS LAST) AS rn\n  FROM bouncers WHERE NOT revoked\n  GROUP BY 1\n)\nSELECT\n  COALESCE((SELECT name FROM ag WHERE rn=1),' ') AS a1_name, (SELECT n FROM ag WHERE rn=1) AS a1,\n  COALESCE((SELECT name FROM ag WHERE rn=2),' ') AS a2_name, (SELECT n FROM ag WHERE rn=2) AS a2,\n  COALESCE((SELECT name FROM ag WHERE rn=3),' ') AS a3_name, (SELECT n FROM ag WHERE rn=3) AS a3,\n  COALESCE((SELECT name FROM ag WHERE rn=4),' ') AS a4_name, (SELECT n FROM ag WHERE rn=4) AS a4,\n  COALESCE((SELECT name FROM ag WHERE rn=5),' ') AS a5_name, (SELECT n FROM ag WHERE rn=5) AS a5,\n  COALESCE((SELECT name FROM ag WHERE rn=6),' ') AS a6_name, (SELECT n FROM ag WHERE rn=6) AS a6,\n  CASE WHEN (SELECT COUNT(*) FROM ag) > 6 THEN CONCAT('+ ', (SELECT COUNT(*) FROM ag) - 6, ' more agents (see Detections by agent)') ELSE ' ' END AS a_more,\n  (SELECT COALESCE(SUM(n), 0) FROM ag)::bigint AS total,\n  (SELECT count(DISTINCT value) FROM decisions WHERE until > now() AND origin = 'crowdsec') AS enforced,\n  COALESCE((SELECT name FROM bo WHERE rn=1),' ') AS b1_name,\n  COALESCE((SELECT name FROM bo WHERE rn=2),' ') AS b2_name,\n  COALESCE((SELECT name FROM bo WHERE rn=3),' ') AS b3_name,\n  CASE WHEN (SELECT COUNT(*) FROM bo) > 3 THEN CONCAT('+ ', (SELECT COUNT(*) FROM bo) - 3, ' more (see Bouncers)') ELSE ' ' END AS b_more"
+                        "rawSql": "WITH ag AS (\n  SELECT m.machine_id AS name, COUNT(a.id) AS n,\n         ROW_NUMBER() OVER (ORDER BY COUNT(a.id) DESC, m.machine_id) AS rn\n  FROM machines m\n  LEFT JOIN alerts a ON a.machine_alerts = m.id AND $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND a.source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(a.source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR a.source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\n  GROUP BY m.machine_id\n), bo AS (\n  SELECT split_part(name, '@', 1) AS name,\n         ROW_NUMBER() OVER (ORDER BY MAX(last_pull) DESC NULLS LAST) AS rn\n  FROM bouncers WHERE NOT revoked\n  GROUP BY 1\n)\nSELECT\n  COALESCE((SELECT name FROM ag WHERE rn=1),' ') AS a1_name, (SELECT n FROM ag WHERE rn=1) AS a1,\n  COALESCE((SELECT name FROM ag WHERE rn=2),' ') AS a2_name, (SELECT n FROM ag WHERE rn=2) AS a2,\n  COALESCE((SELECT name FROM ag WHERE rn=3),' ') AS a3_name, (SELECT n FROM ag WHERE rn=3) AS a3,\n  COALESCE((SELECT name FROM ag WHERE rn=4),' ') AS a4_name, (SELECT n FROM ag WHERE rn=4) AS a4,\n  COALESCE((SELECT name FROM ag WHERE rn=5),' ') AS a5_name, (SELECT n FROM ag WHERE rn=5) AS a5,\n  COALESCE((SELECT name FROM ag WHERE rn=6),' ') AS a6_name, (SELECT n FROM ag WHERE rn=6) AS a6,\n  CASE WHEN (SELECT COUNT(*) FROM ag) > 6 THEN CONCAT('+ ', (SELECT COUNT(*) FROM ag) - 6, ' more agents (see Detections by agent)') ELSE ' ' END AS a_more,\n  (SELECT COALESCE(SUM(n), 0) FROM ag)::bigint AS total,\n  (SELECT count(DISTINCT value) FROM decisions WHERE until > now() AND origin = 'crowdsec') AS enforced,\n  COALESCE((SELECT name FROM bo WHERE rn=1),' ') AS b1_name,\n  COALESCE((SELECT name FROM bo WHERE rn=2),' ') AS b2_name,\n  COALESCE((SELECT name FROM bo WHERE rn=3),' ') AS b3_name,\n  CASE WHEN (SELECT COUNT(*) FROM bo) > 3 THEN CONCAT('+ ', (SELECT COUNT(*) FROM bo) - 3, ' more (see Bouncers)') ELSE ' ' END AS b_more"
                       },
                       "version": "v0"
                     },
@@ -3028,7 +3028,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT count(DISTINCT source_ip) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))"
+                        "rawSql": "SELECT count(DISTINCT source_ip) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))"
                       },
                       "version": "v0"
                     },
@@ -3112,7 +3112,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT count(DISTINCT source_country) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_country <> ''"
+                        "rawSql": "SELECT count(DISTINCT source_country) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_country <> ''"
                       },
                       "version": "v0"
                     },
@@ -3448,7 +3448,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT source_latitude AS latitude, source_longitude AS longitude,\n       source_ip AS ip,\n       COALESCE((SELECT d.type FROM decisions d WHERE d.value = source_ip AND d.until > now() ORDER BY d.until DESC LIMIT 1), '-') AS decision,\n       count(*) AS alerts, source_country AS country, source_as_name AS network\nFROM alerts\nWHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_latitude IS NOT NULL AND source_latitude <> 0\n      AND ('$decided' = '0' OR EXISTS (SELECT 1 FROM decisions d\n                                       WHERE d.value = source_ip AND d.until > now()))\nGROUP BY source_ip, source_latitude, source_longitude, source_country, source_as_name"
+                        "rawSql": "SELECT source_latitude AS latitude, source_longitude AS longitude,\n       source_ip AS ip,\n       COALESCE((SELECT d.type FROM decisions d WHERE d.value = source_ip AND d.until > now() ORDER BY d.until DESC LIMIT 1), '-') AS decision,\n       count(*) AS alerts, source_country AS country, source_as_name AS network\nFROM alerts\nWHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%')) AND source_latitude IS NOT NULL AND source_latitude <> 0\n      AND ('$decided' = '0' OR EXISTS (SELECT 1 FROM decisions d\n                                       WHERE d.value = source_ip AND d.until > now()))\nGROUP BY source_ip, source_latitude, source_longitude, source_country, source_as_name"
                       },
                       "version": "v0"
                     },
@@ -3615,7 +3615,7 @@
                         "editorMode": "code",
                         "format": "time_series",
                         "rawQuery": true,
-                        "rawSql": "SELECT $__timeGroupAlias(created_at, $__interval), count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY 1 ORDER BY 1"
+                        "rawSql": "SELECT $__timeGroupAlias(created_at, $__interval), count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY 1 ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -3731,7 +3731,7 @@
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
-                        "rawSql": "SELECT REPLACE(REPLACE(scenario, 'crowdsecurity/', ''), 'LePresidente/', '') AS scenario,\n       count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY 1 ORDER BY alerts DESC LIMIT 15"
+                        "rawSql": "SELECT REPLACE(REPLACE(scenario, 'crowdsecurity/', ''), 'LePresidente/', '') AS scenario,\n       count(*) AS alerts\nFROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope IN ('Ip', 'Range') AND (${ip:sqlstring} = '' OR LOWER(source_ip) = LOWER(${ip:sqlstring})) AND (${net:sqlstring} = '' OR source_as_name ILIKE CONCAT('%', ${net:sqlstring}, '%'))\nGROUP BY 1 ORDER BY alerts DESC LIMIT 15"
                       },
                       "version": "v0"
                     },
@@ -3816,6 +3816,168 @@
                 },
                 "xTickLabelRotation": 0,
                 "xTickLabelSpacing": 0
+              }
+            },
+            "version": "13.2.4"
+          }
+        }
+      },
+      "panel-19": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "${DS_POSTGRESQL}"
+                      },
+                      "group": "grafana-postgresql-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "format": "table",
+                        "rawQuery": true,
+                        "rawSql": "SELECT count(*) FROM alerts WHERE $__timeFilter(created_at) AND scenario NOT LIKE 'update :%' AND source_scope NOT IN ('Ip', 'Range')"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Non-network alerts (e.g. auditd), which are excluded from the panels above. Not affected by the IP / network filters.",
+          "id": 19,
+          "links": [],
+          "title": "Host detections",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  "unit": "short"
+                },
+                "overrides": []
+              },
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": ["lastNotNull"],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.2.4"
+          }
+        }
+      },
+      "panel-20": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "${DS_POSTGRESQL}"
+                      },
+                      "group": "grafana-postgresql-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "format": "table",
+                        "rawQuery": true,
+                        "rawSql": "SELECT a.created_at AS \"Time\", m.machine_id AS \"Agent\",\n       REPLACE(a.scenario, 'crowdsecurity/', '') AS \"Scenario\",\n       a.source_scope AS \"Scope\", a.source_value AS \"Value\",\n       substring(e.serialized FROM '\"key\":\"exe\",\"value\":\"([^\"]*)\"') AS \"Executable\",\n       substring(e.serialized FROM '\"key\":\"comm\",\"value\":\"([^\"]*)\"') AS \"Command\",\n       substring(e.serialized FROM '\"key\":\"uid\",\"value\":\"([^\"]*)\"') AS \"UID\",\n       a.events_count AS \"Events\"\nFROM alerts a\nLEFT JOIN machines m ON m.id = a.machine_alerts\nLEFT JOIN LATERAL (SELECT serialized FROM events WHERE alert_events = a.id ORDER BY id LIMIT 1) e ON true\nWHERE $__timeFilter(a.created_at) AND a.scenario NOT LIKE 'update :%' AND a.source_scope NOT IN ('Ip', 'Range')\nORDER BY a.id DESC LIMIT 200"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Process-level alerts from agents, with the executable and command of the first event. Not affected by the IP / network filters.",
+          "id": 20,
+          "links": [],
+          "title": "Host detections (newest first)",
+          "vizConfig": {
+            "group": "table",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "filterable": true,
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true
               }
             },
             "version": "13.2.4"
@@ -4059,6 +4221,32 @@
               "width": 24,
               "x": 0,
               "y": 65
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-19"
+              },
+              "height": 9,
+              "width": 4,
+              "x": 0,
+              "y": 81
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-20"
+              },
+              "height": 9,
+              "width": 20,
+              "x": 4,
+              "y": 81
             }
           }
         ]
