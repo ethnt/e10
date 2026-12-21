@@ -54,14 +54,14 @@ let
 in
 python3Packages.buildPythonApplication {
   pname = "subgen";
-  version = "2026.11.5";
+  version = "0-unstable-2026-12-15";
   format = "other";
 
   src = fetchFromGitHub {
     owner = "McCloudS";
     repo = "subgen";
-    rev = "7f93fb7fcc1869a106dc7ae580ba3d541462138b";
-    hash = "sha256-43QIEHq29Xy0THpeTRJfr50wLCfQ7Soyttvji1unE6o=";
+    rev = "aa6d856427cdd7e74ed14efc0de422439a36a7cf";
+    hash = "sha256-15nmRnfwJfLfjRv78rZfZ/c8AtB8GSISBWSPeM4TTdM=";
   };
 
   dontBuild = true;

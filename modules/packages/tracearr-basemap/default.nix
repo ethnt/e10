@@ -6,8 +6,8 @@
   jq,
 }:
 let
-  version = "3.3.0";
-  layerDigest = "sha256:413f5ef074f64e36933a398f25e332560a418d09a2980203c79ea2053e2e0e96";
+  version = "3.3.3";
+  layerDigest = "sha256:c2f7d66589fa2ab8fd55606f7994af768cabf1bf78b1832bcda9544d51c0ac95";
 in
 stdenvNoCC.mkDerivation {
   pname = "tracearr-basemap";
@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation {
 
   outputHashMode = "flat";
   outputHashAlgo = "sha256";
-  outputHash = "sha256-X4ThWH6xDiOwsj8oQQC5jwMeZ3mlTJ4f7vkDwC/p928=";
+  outputHash = "sha256-CPiZ61JfciERNtP1UsHBr+tKeaHBa3dzE7y0QvExibg=";
 
   passthru.updateScript = ./update.sh;
 

@@ -6,12 +6,12 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "grafana-postgresql-datasource";
-  version = "14.0.0";
+  version = "14.1.0";
 
   src = fetchurl {
     name = "${pname}-${version}.zip";
     url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download";
-    hash = "sha256-6PfWW268noIU6qUAYA3SPtvr/vMjAiPcobrynvxHTkA=";
+    hash = "sha256-YT/S6qbyZYVRSWTJHF6ofCkdBD0br8eAfWDAPtMSPXU=";
   };
 
   nativeBuildInputs = [ unzip ];

@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "py-nationalgrid";
-  version = "0.6.8";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "virtitnerd";
     repo = "py-nationalgrid";
     tag = "v${version}";
-    hash = "sha256-j3HbVI/5VOzA3fZt6qo5VETktHWPPYjxv01TwsycMWY=";
+    hash = "sha256-yucn7AOqFE1bezotkXKgFl+WziVXRdLbdGeYRzH78wI=";
   };
 
   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
