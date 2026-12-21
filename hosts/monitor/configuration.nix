@@ -4,25 +4,27 @@
     core
     ++ hcloud
     ++ web
-    ++ [
-      profiles.applications.glitchtip.default
-      profiles.communications.grafana-to-ntfy.default
-      profiles.communications.ntfy.default
-      profiles.monitoring.healthchecks.default
-      profiles.monitoring.loki.default
-      profiles.monitoring.rsyslogd
-      profiles.monitoring.thanos.default
-      profiles.observability.gatus.default
-      profiles.observability.grafana
-      profiles.observability.uptime-kuma
-      profiles.security.crowdsec.bouncers.caddy
-      profiles.security.crowdsec.bouncers.firewall
-      profiles.security.crowdsec.integrations.authelia
-      profiles.security.crowdsec.integrations.caddy
-      profiles.security.crowdsec.server
-      profiles.telemetry.prometheus-ping-exporter
-      profiles.telemetry.vector.syslog
-    ]
+    ++ (with profiles; [
+      applications.glitchtip.default
+      communications.grafana-to-ntfy.default
+      communications.ntfy.default
+      monitoring.healthchecks.default
+      monitoring.loki.default
+      monitoring.rsyslogd
+      monitoring.thanos.default
+      observability.gatus.default
+      observability.grafana
+      observability.uptime-kuma
+      security.auditd
+      security.crowdsec.bouncers.caddy
+      security.crowdsec.bouncers.firewall
+      security.crowdsec.integrations.auditd
+      security.crowdsec.integrations.authelia
+      security.crowdsec.integrations.caddy
+      security.crowdsec.server
+      telemetry.prometheus-ping-exporter
+      telemetry.vector.syslog
+    ])
     ++ [
       ./profiles/authelia
       ./profiles/caddy.nix

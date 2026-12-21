@@ -23,6 +23,10 @@
         enable_alpha = "true";
         disable_sanitize_html = "true";
       };
+
+      "plugin.canvas" = {
+        as_external = false;
+      };
     };
   };
 }
