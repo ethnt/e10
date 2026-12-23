@@ -1,4 +1,5 @@
 {
+  lib,
   stdenvNoCC,
   fetchurl,
   unzip,
@@ -21,4 +22,11 @@ stdenvNoCC.mkDerivation rec {
     chmod -R a-w "$out"
     chmod u+w "$out"
   '';
+
+  meta = with lib; {
+    description = "PostgreSQL data source plugin that allows you to query and visualize data from a PostgreSQL compatible database.";
+    homepage = "https://grafana.com/grafana/plugins/grafana-postgresql-datasource";
+    platforms = platforms.all;
+    license = licenses.gpl3Only;
+  };
 }

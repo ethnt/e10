@@ -178,5 +178,11 @@ buildGo127Module rec {
       }
     );
 
-  meta.mainProgram = "silo";
+  meta = with lib; {
+    description = "Self-hosted media streaming server with a Go backend, React web UI, Docker deployment, transcoding, and Jellyfin-compatible APIs.";
+    homepage = "https://github.com/Silo-Server/silo-server";
+    platforms = platforms.linux;
+    license = licenses.agpl3Only;
+    mainProgram = "silo";
+  };
 }

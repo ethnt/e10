@@ -1,4 +1,5 @@
 {
+  lib,
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
@@ -36,4 +37,11 @@ buildPythonPackage rec {
   ];
 
   passthru.updateScript = nix-update-script { };
+
+  meta = with lib; {
+    description = "Python async client for the National Grid US customer API";
+    homepage = "https://github.com/virtitnerd/py-nationalgrid";
+    platforms = platforms.all;
+    license = licenses.asl20;
+  };
 }

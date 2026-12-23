@@ -1,4 +1,5 @@
 {
+  lib,
   fetchFromGitHub,
   home-assistant,
   buildHomeAssistantComponent,
@@ -26,4 +27,11 @@ buildHomeAssistantComponent rec {
   ];
 
   passthru.updateScript = nix-update-script { };
+
+  meta = with lib; {
+    description = "Home Assistant custom integration for National Grid";
+    homepage = "https://github.com/virtitnerd/ha_nationalgrid";
+    platforms = platforms.all;
+    license = licenses.mit;
+  };
 }

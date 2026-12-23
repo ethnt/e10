@@ -43,6 +43,7 @@ rustPlatform.buildRustPackage rec {
   meta = with lib; {
     description = "Command-line tool for interacting with GlitchTip";
     homepage = "https://gitlab.com/glitchtip/glitchtip-cli";
+    platforms = lib.platforms.all;
     license = licenses.mit;
     mainProgram = "glitchtip-cli";
   };

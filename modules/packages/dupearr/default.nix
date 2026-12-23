@@ -47,5 +47,11 @@ buildGo127Module rec {
 
   passthru.updateScript = nix-update-script { };
 
-  meta.mainProgram = "dupearr";
+  meta = with lib; {
+    description = "Find and safely remove duplicate movies and TV episodes in Plex, with Radarr/Sonarr awareness. An *arr-style web app for Unraid and Docker.";
+    homepage = "https://github.com/sl0wz3r/dupearr";
+    platforms = lib.platforms.all;
+    license = licenses.gpl3Only;
+    mainProgram = "dupearr";
+  };
 }
