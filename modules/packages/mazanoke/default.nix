@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   fetchFromGitHub,
   nix-update-script,
@@ -26,4 +27,11 @@ stdenv.mkDerivation rec {
   '';
 
   passthru.updateScript = nix-update-script { };
+
+  meta = with lib; {
+    description = "A self-hosted local image optimizer that runs in your browser.";
+    homepage = "https://mazanoke.com";
+    platforms = platforms.all;
+    license = licenses.gpl3Only;
+  };
 }

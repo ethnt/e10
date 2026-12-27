@@ -1,4 +1,5 @@
 {
+  lib,
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
@@ -10,13 +11,13 @@
 
 buildPythonPackage rec {
   pname = "py-nationalgrid";
-  version = "0.6.8";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "virtitnerd";
     repo = "py-nationalgrid";
     tag = "v${version}";
-    hash = "sha256-j3HbVI/5VOzA3fZt6qo5VETktHWPPYjxv01TwsycMWY=";
+    hash = "sha256-yucn7AOqFE1bezotkXKgFl+WziVXRdLbdGeYRzH78wI=";
   };
 
   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -36,4 +37,11 @@ buildPythonPackage rec {
   ];
 
   passthru.updateScript = nix-update-script { };
+
+  meta = with lib; {
+    description = "Python async client for the National Grid US customer API";
+    homepage = "https://github.com/virtitnerd/py-nationalgrid";
+    platforms = platforms.all;
+    license = licenses.asl20;
+  };
 }

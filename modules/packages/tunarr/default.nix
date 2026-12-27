@@ -20,36 +20,36 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "tunarr";
-  version = "2026.11.3";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     owner = "chrisbenincasa";
     repo = "tunarr";
     tag = "v${version}";
-    hash = "sha256-V33r1Bky1uCNe4KZuSQ+gUYD4byIcPlaNT7i8yJ1HU8=";
+    hash = "sha256-cgBbocN2hQZg3YrhOqcp7ODIXyWPYDKQOBlombCm+J4=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-1Wwm9Fkkdb284anS0AF3ChRJy3yHOZIA0EW9Zd0LMcI=";
+    hash = "sha256-qfCV2saE8Lvud6VxDdq1j5FSKn0b0XirB7ZWJfJMKNA=";
   };
 
-  postPatch = ''
-    sed -i 's|"packageManager": "pnpm@[^"]*"|"packageManager": "pnpm@${pnpm.version}"|' package.json
-
-    # The CLI bootstraps long-lived handles (e.g. the log roll scheduler) and
-    # never exits on its own, which hangs the service's ExecStartPre
-    substituteInPlace server/src/cli/settings/settingsUpdateCommand.ts \
-      --replace-fail \
-        "      console.error(e);
-        }" \
-        "      console.error(e);
-          process.exit(1);
-        }
-        process.exit(0);"
-  '';
+  #   postPatch = ''
+  #     sed -i 's|"packageManager": "pnpm@[^"]*"|"packageManager": "pnpm@${pnpm.version}"|' package.json
+  #
+  #     # The CLI bootstraps long-lived handles (e.g. the log roll scheduler) and
+  #     # never exits on its own, which hangs the service's ExecStartPre
+  #     substituteInPlace server/src/cli/settings/settingsUpdateCommand.ts \
+  #       --replace-fail \
+  #         "      console.error(e);
+  #         }" \
+  #         "      console.error(e);
+  #           process.exit(1);
+  #         }
+  #         process.exit(0);"
+  #   '';
 
   strictDeps = true;
 

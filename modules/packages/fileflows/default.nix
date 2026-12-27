@@ -59,11 +59,11 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "fileflows";
-  version = "26.11.2.8881";
+  version = "26.12.2.9002";
   src = fetchzip {
     url = "https://fileflows.com/downloads/TarXz/${version}";
     extension = "tar.xz";
-    hash = "sha256-mJiOuM4xt1m7zLWbbC3aEwD3R7SfVH2PyhXiUWqVXZg=";
+    hash = "sha256-aHGbXlDnYq00zIF0MVcX2vvADAXxv2CRqCZ6wx/d39o=";
     stripRoot = false;
   };
 

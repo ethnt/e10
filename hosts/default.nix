@@ -61,6 +61,7 @@ let
             ;
           inherit (inputs) nixos-raspberrypi;
           flake = self;
+          multiverse = inputs.nixpkgs-multiverse.multiverse.${system};
           hosts = self.nixosConfigurations;
         };
       in

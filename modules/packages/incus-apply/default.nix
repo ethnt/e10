@@ -1,4 +1,5 @@
 {
+  lib,
   buildGo126Module,
   fetchFromGitHub,
   nix-update-script,
@@ -20,9 +21,11 @@ buildGo126Module rec {
 
   passthru.updateScript = nix-update-script { };
 
-  meta = {
+  meta = with lib; {
     description = "Declarative configuration management for Incus";
     homepage = "https://github.com/abiosoft/incus-apply";
+    platforms = platforms.linux;
+    license = licenses.asl20;
     mainProgram = "incus-apply";
   };
 }
